@@ -36,7 +36,13 @@ export function TimeChart({ dates, series, log = false, fmt, height = 300, band,
   const x = (i: number) => L + (i / (n - 1)) * (W - L - R);
   const y = (v: number) => T + (1 - (tf(v) - tf(lo)) / (tf(hv) - tf(lo))) * (H - T - B);
   const ticks = useMemo(() => {
-    if (log) return [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16].filter((t) => t > lo && t < hv);
+    if (log) {
+      const decs = Math.log10(hv / lo);
+      const mults = decs > 2 ? [1] : decs > 1 ? [1, 3] : decs > 0.5 ? [1, 2, 5] : [1, 1.5, 2, 3, 4, 5, 6, 8];
+      const out: number[] = [];
+      for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hv)); e++) for (const m of mults) { const t = +(m * Math.pow(10, e)).toPrecision(3); if (t > lo && t < hv) out.push(t); }
+      return out;
+    }
     const span = hv - lo, raw = span / 5, mag = Math.pow(10, Math.floor(Math.log10(raw)));
     const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((s) => s >= raw) ?? raw;
     const out: number[] = []; for (let t = Math.ceil(lo / step) * step; t <= hv; t += step) out.push(Math.round(t * 1e6) / 1e6);

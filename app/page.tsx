@@ -68,6 +68,15 @@ export default function Home() {
         </section>
 
         <section>
+          <div className="group-head"><h2>Put your own idea on trial</h2><Link href="/community/">Community leaderboard →</Link></div>
+          <div className="grid3">
+            <Link href="/test/" className="card ccard"><div className="kicker">Build</div><h3>Test any rule in seconds</h3><p className="small muted">Moving averages, RSI, dips and momentum on US and UK stocks, Bitcoin, gold and forex.</p></Link>
+            <Link href="/community/" className="card ccard"><div className="kicker">Publish</div><h3>We paper-trade it from day one</h3><p className="small muted">The leaderboard ranks strategies only on what they do after they are posted, with an honesty score for every backtest.</p></Link>
+            <Link href="/monthly/" className="card ccard"><div className="kicker">Compare</div><h3>Hyped vs what worked</h3><p className="small muted">Each month, the strategies people push online against the ones that passed our test.</p></Link>
+          </div>
+        </section>
+
+        <section>
           <div className="group-head"><h2>The viral ones, tested</h2><Link href="/strategies/">All {all.length - 1} strategies →</Link></div>
           <p className="sub">Strategies from Reddit, TikTok and YouTube, run through exactly the same test. None made our list, but the leveraged ones are worth understanding before you try them.</p>
           <div className="vgrid">

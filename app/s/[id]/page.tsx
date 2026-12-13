@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { TimeChart, Holdings, AnnualBars } from "@/components/charts";
 import Signup from "@/components/Signup";
 import Platforms from "@/components/Platforms";
+import { cloneHref } from "@/lib/clone";
 import { all, byId, spy, KEPT, analysis, explainers, groupOf, isKept, failReason, meta, pct, spct, num, SITE, ASSET_COLOR, ASSET_NAME, type Stats } from "@/lib/data";
 
 const IDS = ["bh_spy", ...KEPT, ...all.filter((q) => q.id !== "bh_spy" && !KEPT.includes(q.id)).map((q) => q.id)];
@@ -202,6 +203,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <section id="run" className="narrow prose">
         <h2>Running it from the UK</h2>
         <ul>{x.how_to_run.map((r, k) => <li key={k}>{r}</li>)}</ul>
+        {cloneHref(s.id) && <div className="callout" style={{ marginTop: 14 }}><b>Clone and tweak it.</b> Open this rule in the tester, change the settings or the market (UK, Bitcoin, gold, forex), and publish your version to be paper-traded live. <a className="chipbtn" style={{ marginLeft: 6 }} href={cloneHref(s.id)!}>Clone this strategy →</a></div>}
         <div className="callout"><b>Who it suits.</b> {x.who_for}</div>
         <p className="tiny muted" style={{ marginTop: 14 }}>General information, not personal advice. Tax treatment depends on your circumstances and can change.</p>
       </section>

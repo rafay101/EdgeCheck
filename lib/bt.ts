@@ -3,8 +3,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const ASSETS = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "GLD", "VNQ"] as const;
-export type Asset = (typeof ASSETS)[number];
+import { SYMS } from "@/lib/markets";
+export const ASSETS = SYMS;
+export type Asset = string;
 export type Cond =
   | { k: "rsi"; n: number; op: "<" | ">"; v: number }
   | { k: "price_ma"; n: number; ma: "sma" | "ema"; op: "<" | ">" }
@@ -15,7 +16,8 @@ export type Cond =
 export type Rule = { asset: Asset; mode: "while" | "enter_exit"; entry: Cond[]; exit: Cond[]; hold: number; cost: number };
 
 const START = "2008-06-01", MID = "2017-06-01";
-let cache: { dates: string[]; px: Record<string, (number | null)[]> } | null = null;
+export type Prices = { dates: string[]; px: Record<string, (number | null)[]> };
+let cache: Prices | null = null;
 export function prices() {
   if (cache) return cache;
   const f = path.join(process.cwd(), "data", "private", "prices.json");
@@ -69,11 +71,8 @@ const CRISES: [string, string, string][] = [
   ["Covid crash", "2020-02-19", "2020-03-23"], ["Covid rebound", "2020-03-23", "2020-08-31"], ["2022 bear market", "2022-01-03", "2022-10-12"], ["2025 tariff shock", "2025-02-19", "2025-04-08"],
 ];
 
-export function backtest(rule: Rule) {
-  const P = prices(); if (!P) return null;
-  const all = P.dates; const raw = P.px[rule.asset]; const cashRaw = P.px.SHY;
-  const first = raw.findIndex((v) => v != null);
-  const dates = all.slice(first), x = raw.slice(first) as number[], cash = (cashRaw.slice(first) as number[]).map((v, i, a) => v ?? a.find((q) => q != null)!);
+/** Daily 0/1 position from the rule, decided at each close. */
+export function positions(rule: Rule, x: number[]) {
   const E = rule.entry.map((c) => series(c, x)), X = rule.exit.map((c) => series(c, x));
   const pos = new Array(x.length).fill(0); let on = false, held = 0;
   for (let i = 0; i < x.length; i++) {
@@ -83,7 +82,41 @@ export function backtest(rule: Rule) {
     else { held++; if (X.some((s) => s[i]) || (rule.hold > 0 && held >= rule.hold)) on = false; }
     pos[i] = on ? 1 : 0;
   }
-  const s0 = dates.findIndex((d) => d >= START);
+  return pos;
+}
+
+function align(P: Prices, sym: string) {
+  const raw = P.px[sym]; if (!raw) return null;
+  const first = raw.findIndex((v) => v != null); if (first < 0) return null;
+  const cashRaw = P.px.SHY ?? raw.map(() => 1);
+  const firstCash = cashRaw.find((q) => q != null) ?? 1;
+  let lastCash = firstCash;
+  const cash = cashRaw.slice(first).map((v) => (v == null ? lastCash : (lastCash = v)) as number);
+  return { dates: P.dates.slice(first), x: raw.slice(first) as number[], cash };
+}
+
+/** Paper-trade a rule from a start date on the latest prices: what it would have done since it was published. */
+export function paper(rule: Rule, since: string, P: Prices) {
+  const A = align(P, rule.asset); if (!A) return null;
+  const { dates, x, cash } = A; const pos = positions(rule, x);
+  let s0 = dates.findIndex((d) => d >= since.slice(0, 10)); if (s0 < 1) s0 = dates.length - 1;
+  let eq = 1, bh = 1; const curve: [string, number, number][] = [[dates[s0], 1, 1]]; const trades: { d: string; side: "buy" | "sell"; px: number }[] = [];
+  for (let i = s0 + 1; i < x.length; i++) {
+    const h = pos[i - 1], r = x[i] / x[i - 1] - 1, c = cash[i] / cash[i - 1] - 1, turn = Math.abs(pos[i - 1] - pos[i - 2]);
+    eq *= 1 + h * r + (1 - h) * c - turn * rule.cost; bh *= 1 + r;
+    curve.push([dates[i], +eq.toFixed(5), +bh.toFixed(5)]);
+  }
+  for (let i = s0; i < x.length; i++) if (pos[i] !== pos[i - 1]) trades.push({ d: dates[i], side: pos[i] ? "buy" : "sell", px: x[i] });
+  const last = dates.length - 1;
+  return { start: dates[s0], end: dates[last], days: last - s0, ret: eq - 1, bhRet: bh - 1, inNow: pos[last] === 1, changedToday: pos[last] !== pos[last - 1], curve, trades: trades.slice(-50) };
+}
+
+export function backtest(rule: Rule, src?: Prices) {
+  const P = src ?? prices(); if (!P) return null;
+  const A = align(P, rule.asset); if (!A) return null;
+  const { dates, x, cash } = A;
+  const pos = positions(rule, x);
+  const s0 = Math.max(dates.findIndex((d) => d >= START), 252);
   const out: { d: string; eq: number; bh: number }[] = []; let eq = 1, bh = 1, trades = 0, inDays = 0;
   const cashEq: number[] = [1];
   for (let i = s0; i < x.length; i++) {
@@ -107,7 +140,7 @@ export function backtest(rule: Rule) {
   const weekly: [string, number, number, number, number][] = []; let pk = 0, pkb = 0;
   out.forEach((o, i) => { pk = Math.max(pk, o.eq); pkb = Math.max(pkb, o.bh); if (i % 5 === 0 || i === out.length - 1) weekly.push([o.d, +o.eq.toFixed(4), +o.bh.toFixed(4), +(o.eq / pk - 1).toFixed(4), +(o.bh / pkb - 1).toFixed(4)]); });
   const at = (d: string) => out.findIndex((o) => o.d >= d);
-  const crises = CRISES.map(([n, a, b]) => { const i = at(a), j = at(b); return [n, a, b, out[j].eq / out[i].eq - 1, out[j].bh / out[i].bh - 1] as [string, string, string, number, number]; });
+  const crises = CRISES.filter(([, a]) => a >= out[0].d).map(([n, a, b]) => { const i = at(a), j = at(b); return [n, a, b, out[j].eq / out[i].eq - 1, out[j].bh / out[i].bh - 1] as [string, string, string, number, number]; });
   const annual: [number, number, number][] = []; let ys = 0;
   for (let i = 1; i <= out.length; i++) if (i === out.length || out[i].d.slice(0, 4) !== out[i - 1].d.slice(0, 4)) { annual.push([+out[i - 1].d.slice(0, 4), out[i - 1].eq / out[ys].eq - 1, out[i - 1].bh / out[ys].bh - 1]); ys = i - 1; }
   const band = weekly.map((w) => pos[dates.indexOf(w[0])] ?? 0);

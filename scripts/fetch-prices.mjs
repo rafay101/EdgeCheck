@@ -1,10 +1,10 @@
 // Build step: download daily adjusted closes for the "test your own rule" tool into data/private/prices.json.
 // The file is not committed; if the download fails the build continues and the tool reports it is unavailable.
 import fs from "node:fs";
-const A = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "GLD", "VNQ", "SHY"];
+const A = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "GLD", "VNQ", "SHY", "ISF.L", "BTC-USD", "GBPUSD=X", "EURUSD=X"];
 const p2 = Math.floor(Date.now() / 1000);
 async function get(sym) {
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${sym}?period1=1009843200&period2=${p2}&interval=1d&events=div,split`;
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?period1=1009843200&period2=${p2}&interval=1d&events=div,split`;
   const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
   if (!r.ok) throw new Error(`${sym} ${r.status}`);
   const j = (await r.json()).chart.result[0];
@@ -15,7 +15,7 @@ async function get(sym) {
 }
 try {
   const maps = {};
-  for (const s of A) { maps[s] = await get(s); await new Promise((r) => setTimeout(r, 250)); }
+  for (const s of A) { try { maps[s] = await get(s); } catch (e) { console.warn("skip", s, e.message); maps[s] = new Map(); } await new Promise((r) => setTimeout(r, 250)); }
   const dates = [...maps.SPY.keys()].sort();
   const out = { dates };
   for (const s of A) { let last = null; out[s] = dates.map((d) => (maps[s].has(d) ? (last = maps[s].get(d)) : last)); }

@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { TimeChart, AnnualBars } from "@/components/charts";
+import Publish from "@/components/Publish";
+import { ASSET_LIST } from "@/lib/markets";
 
 type Op = "<" | ">";
 type Cond = { k: "rsi" | "price_ma" | "ma_cross" | "from_high" | "ret" | "nday"; n?: number; v?: number; op?: Op; ma?: "sma" | "ema"; fast?: number; slow?: number; which?: "low" | "high" };
@@ -8,7 +10,7 @@ type Rule = { asset: string; mode: "while" | "enter_exit"; entry: Cond[]; exit: 
 type St = { cagr: number; sharpe: number; maxdd: number; vol: number };
 type Res = { stats: { full: St; bench: St; h1: St; bh1: St; h2: St; bh2: St }; weekly: [string, number, number, number, number][]; crises: [string, string, string, number, number][]; annual: [number, number, number][]; trades: number; exposure: number; band: number[]; start: string; end: string };
 
-const ASSETS: [string, string][] = [["SPY", "S&P 500 (SPY)"], ["QQQ", "Nasdaq 100 (QQQ)"], ["IWM", "US small caps (IWM)"], ["EFA", "Developed ex-US (EFA)"], ["EEM", "Emerging markets (EEM)"], ["TLT", "Long Treasuries (TLT)"], ["IEF", "7-10y Treasuries (IEF)"], ["GLD", "Gold (GLD)"], ["VNQ", "US property (VNQ)"]];
+const ASSETS: [string, string][] = ASSET_LIST.map((a) => [a.sym, a.name]);
 const KINDS: [Cond["k"], string][] = [["price_ma", "Price vs its moving average"], ["ma_cross", "Moving average vs another"], ["rsi", "RSI"], ["from_high", "Distance below its high"], ["ret", "Return over N days"], ["nday", "New N-day low or high"]];
 const DEF: Record<Cond["k"], Cond> = {
   price_ma: { k: "price_ma", n: 200, ma: "sma", op: ">" }, ma_cross: { k: "ma_cross", fast: 50, slow: 200, ma: "sma", op: ">" }, rsi: { k: "rsi", n: 14, op: "<", v: 30 },
@@ -21,6 +23,8 @@ const PRESETS: [string, Rule][] = [
   ["RSI(2) dip", { asset: "SPY", mode: "enter_exit", entry: [{ k: "rsi", n: 2, op: "<", v: 10 }, { k: "price_ma", n: 200, ma: "sma", op: ">" }], exit: [{ k: "price_ma", n: 5, ma: "sma", op: ">" }], hold: 0, cost: 0.1 }],
   ["Buy the 10% dip", { asset: "SPY", mode: "enter_exit", entry: [{ k: "from_high", n: 252, op: ">", v: 10 }], exit: [{ k: "from_high", n: 252, op: "<", v: 0.01 }], hold: 0, cost: 0.1 }],
   ["Nasdaq 6-month momentum", { asset: "QQQ", mode: "while", entry: [{ k: "ret", n: 126, op: ">", v: 0 }], exit: [], hold: 0, cost: 0.1 }],
+  ["Bitcoin 50-day trend", { asset: "BTC-USD", mode: "while", entry: [{ k: "price_ma", n: 50, ma: "sma", op: ">" }], exit: [], hold: 0, cost: 0.25 }],
+  ["FTSE 100 golden cross", { asset: "ISF.L", mode: "while", entry: [{ k: "ma_cross", fast: 50, slow: 200, ma: "sma", op: ">" }], exit: [], hold: 0, cost: 0.1 }],
 ];
 const pct = (x: number, d = 1) => `${(x * 100).toFixed(d)}%`;
 const enc = (r: Rule) => btoa(unescape(encodeURIComponent(JSON.stringify(r)))).replace(/=+$/, "");
@@ -51,6 +55,7 @@ export default function RuleTester() {
   const [busy, setBusy] = useState(false);
   const [tries, setTries] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [from, setFrom] = useState<string | undefined>();
 
   async function run(r: Rule = rule) {
     setBusy(true); setErr("");
@@ -61,7 +66,7 @@ export default function RuleTester() {
       else {
         setRes(j);
         const t = Number(localStorage.getItem("ec_tries") ?? "0") + 1; localStorage.setItem("ec_tries", String(t)); setTries(t);
-        history.replaceState(null, "", `?r=${enc(r)}`);
+        history.replaceState(null, "", `?r=${enc(r)}${new URLSearchParams(location.search).get("from") ? `&from=${new URLSearchParams(location.search).get("from")}` : ""}`);
       }
     } catch { setErr("Something went wrong."); }
     setBusy(false);
@@ -70,6 +75,7 @@ export default function RuleTester() {
     setTries(Number(localStorage.getItem("ec_tries") ?? "0"));
     const q = new URLSearchParams(location.search).get("r");
     const r = q ? dec(q) : null;
+    const f = new URLSearchParams(location.search).get("from"); if (f) setFrom(f);
     if (r) { setRule(r); run(r); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -107,7 +113,7 @@ export default function RuleTester() {
         )}
         <div className="trow"><label>Cost per trade</label><div><input type="number" step="0.05" value={rule.cost} style={{ width: 70 }} onChange={(e) => upd({ cost: Number(e.target.value) })} />% <span className="tiny muted">UK investors usually pay 0.1% to 0.5% including FX and spreads.</span></div></div>
         <div className="trow"><label></label><div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-          <button type="button" className="runbtn" onClick={() => run()} disabled={busy}>{busy ? "Testing 18 years…" : "Test this rule"}</button>
+          <button type="button" className="runbtn" onClick={() => run()} disabled={busy}>{busy ? "Testing…" : "Test this rule"}</button>
           {res && <button type="button" className="chipbtn" onClick={() => { navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? "Link copied" : "Copy link to this test"}</button>}
           {err && <span className="neg small">{err}</span>}
         </div></div>
@@ -136,7 +142,7 @@ export default function RuleTester() {
           </div>
           <div className="grid2" style={{ marginTop: 18 }}>
             <div className="card tcard"><table>
-              <thead><tr><th></th><th className="n">2008–17</th><th className="n">Holding</th><th className="n">2017–26</th><th className="n">Holding</th></tr></thead>
+              <thead><tr><th></th><th className="n">{res.start.slice(0, 4)}–17</th><th className="n">Holding</th><th className="n">2017–26</th><th className="n">Holding</th></tr></thead>
               <tbody>
                 <tr><td>Return / yr</td><td className="n"><b>{pct(s.h1.cagr)}</b></td><td className="n">{pct(s.bh1.cagr)}</td><td className="n"><b>{pct(s.h2.cagr)}</b></td><td className="n">{pct(s.bh2.cagr)}</td></tr>
                 <tr><td>Sharpe</td><td className="n"><b>{s.h1.sharpe.toFixed(2)}</b></td><td className="n">{s.bh1.sharpe.toFixed(2)}</td><td className="n"><b>{s.h2.sharpe.toFixed(2)}</b></td><td className="n">{s.bh2.sharpe.toFixed(2)}</td></tr>
@@ -147,7 +153,8 @@ export default function RuleTester() {
               <tbody>{res.crises.map(([n, , , a, b]) => <tr key={n}><td>{n}</td><td className={`n ${a < 0 ? "neg" : "pos"}`}>{pct(a)}</td><td className="n muted">{pct(b)}</td></tr>)}</tbody></table></div>
           </div>
           <div className="card" style={{ marginTop: 18 }}><AnnualBars rows={res.annual} aLabel="Your rule" bLabel={`Holding ${rule.asset}`} /></div>
-          <p className="tiny muted" style={{ marginTop: 12 }}>{res.start} to {res.end}. Signals act at the close; money not invested earns short-term Treasuries. US-dollar returns of US-listed funds, dividends included. Past results don&apos;t predict future ones and this is not advice.</p>
+          <Publish rule={rule} clonedFrom={from} kept={!!kept} />
+          <p className="tiny muted" style={{ marginTop: 12 }}>{res.start} to {res.end}. Signals act at the close; money not invested earns short-term Treasuries. Prices include dividends where the fund pays them; Bitcoin and currencies are priced in dollars, the FTSE fund in pence. Past results don&apos;t predict future ones and this is not advice.</p>
         </section>
       )}
     </>
