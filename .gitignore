@@ -6,3 +6,4 @@ backtest/__pycache__
 backtest/results.json
 *.tsbuildinfo
 next-env.d.ts
+data/private/

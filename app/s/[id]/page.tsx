@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TimeChart, Holdings, AnnualBars } from "@/components/charts";
-import { byId, spy, KEPT, analysis, explainers, groupOf, meta, pct, spct, num, ASSET_COLOR, ASSET_NAME, type Stats } from "@/lib/data";
+import Signup from "@/components/Signup";
+import Platforms from "@/components/Platforms";
+import { all, byId, spy, KEPT, analysis, explainers, groupOf, isKept, failReason, meta, pct, spct, num, SITE, ASSET_COLOR, ASSET_NAME, type Stats } from "@/lib/data";
 
-const IDS = ["bh_spy", ...KEPT];
+const IDS = ["bh_spy", ...KEPT, ...all.filter((q) => q.id !== "bh_spy" && !KEPT.includes(q.id)).map((q) => q.id)];
 const DEFAULT_VARIANT: Record<string, string> = {
   rot3: "Top 3, 3/6/12m blend", new_rotlev: "15% target, 1.5x cap", "6040": "60/40", d200: "200-day", faber: "10-month",
   new_trendvol: "15%", voltgt: "12%", new_voltlev: "25% target, 1.5x cap", low10: "10 days", new_coredip: "50% core",
@@ -13,7 +15,11 @@ export function generateStaticParams() { return IDS.map((id) => ({ id })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const s = byId((await params).id);
-  return { title: s ? `${s.name}: rules, research and 18-year backtest | EdgeCheck` : "EdgeCheck", description: s ? explainers[s.id]?.tagline : undefined };
+  if (!s) return { title: "EdgeCheck" };
+  const q = s.name.replace(/\s*\(.*?\)\s*/g, " ").trim();
+  const title = `Does the ${q} strategy work? 18-year backtest | EdgeCheck`;
+  const description = `${explainers[s.id]?.tagline ?? ""} Tested 2008–2026 with costs: ${pct(s.stats.cagr)} a year vs ${pct(spy.stats.cagr)} for the S&P 500, worst fall ${pct(s.stats.maxdd, 0)}.`;
+  return { title, description, alternates: { canonical: `${SITE}/s/${s.id}/` }, openGraph: { title, description, url: `${SITE}/s/${s.id}/`, type: "article" } };
 }
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
@@ -36,7 +42,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <div className="wrap">
       <div className="phead">
-        <div className="crumbs"><Link href="/#strategies">Strategies</Link> / {g?.title ?? "Benchmark"}</div>
+        <div className="crumbs"><Link href="/strategies/">All strategies</Link> / {g?.title ?? (isSpy ? "Benchmark" : s.viral ? "Viral strategies" : "Tested, not kept")}</div>
         <div className="chips">
           <span className="chip blue">{s.family}</span>
           <span className="chip">{s.origin}</span>
@@ -55,10 +61,15 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
       <nav className="toc" aria-label="On this page">
         <a href="#rules">The rules</a><a href="#performance">Performance</a><a href="#holdings">What it held</a><a href="#years">Year by year</a>
-        <a href="#crises">Crashes</a><a href="#rolling">Consistency</a>{a.variants && <a href="#robustness">Robustness</a>}<a href="#research">Research</a><a href="#verdict">Verdict</a><a href="#run">Running it</a>
+        <a href="#crises">Crashes</a><a href="#rolling">Consistency</a>{a.variants && <a href="#robustness">Robustness</a>}<a href="#research">Research</a><a href="#verdict">Verdict</a><a href="#run">Running it</a>{x.faq && <a href="#faq">FAQ</a>}
       </nav>
 
       <section className="narrow prose" style={{ marginTop: 28 }}>
+        {!isKept(id) && (
+          <div className="callout amber" style={{ marginBottom: 14 }}>
+            <b>Didn&apos;t make our list.</b> It failed our keep test on {failReason(s)}. <Link href="/#strategies">See the {KEPT.length} strategies that passed</Link>.
+          </div>
+        )}
         <div className="callout"><b>In short.</b> {x.summary}</div>
         {s.designed && (
           <div className="callout amber" style={{ marginTop: 14 }}>
@@ -194,6 +205,37 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <div className="callout"><b>Who it suits.</b> {x.who_for}</div>
         <p className="tiny muted" style={{ marginTop: 14 }}>General information, not personal advice. Tax treatment depends on your circumstances and can change.</p>
       </section>
+
+      {s.per_asset && (
+        <section>
+          <h2>The same rule on {s.per_asset.length} markets and stocks</h2>
+          <p className="sub">Beat buying and holding on return in {s.beat_count} of {s.per_asset.length}, and on Sharpe ratio in {s.sharpe_beat_count} of {s.per_asset.length}. Stocks were picked across large, mid and small caps by today&apos;s size, so the small caps are mostly companies that shrank.</p>
+          <div className="card tcard scroll">
+            <table>
+              <thead><tr><th>Market</th><th className="n">Return / yr</th><th className="n">Holding</th><th className="n">Sharpe</th><th className="n">Holding</th><th className="n">Worst fall</th><th className="n">Holding</th><th className="n">Trades</th><th className="n">Time in</th></tr></thead>
+              <tbody>
+                {s.per_asset.map((p) => (
+                  <tr key={p.asset}><td>{p.asset}</td>
+                    <td className={`n ${p.cagr > p.bh_cagr ? "pos" : ""}`}>{pct(p.cagr)}</td><td className="n muted">{pct(p.bh_cagr)}</td>
+                    <td className={`n ${p.sharpe > p.bh_sharpe ? "pos" : ""}`}>{num(p.sharpe)}</td><td className="n muted">{num(p.bh_sharpe)}</td>
+                    <td className="n">{pct(p.maxdd, 0)}</td><td className="n muted">{pct(p.bh_maxdd, 0)}</td><td className="n">{p.trades}</td><td className="n">{pct(p.exposure, 0)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {x.faq && x.faq.length > 0 && (
+        <section id="faq" className="narrow prose">
+          <h2>Common questions</h2>
+          {x.faq.map((f, k) => <div key={k} className="faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: x.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
+        </section>
+      )}
+
+      {!isSpy && <section className="narrow"><Platforms /></section>}
+      <section className="narrow" style={{ marginTop: 40 }}><Signup /></section>
 
       <div className="grid2" style={{ marginTop: 48 }}>
         <Link className="card scard" href={`/s/${prev}/`}><span className="tiny muted">← Previous</span><span className="name">{byId(prev)!.name}</span></Link>

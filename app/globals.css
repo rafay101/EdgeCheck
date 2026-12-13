@@ -139,3 +139,30 @@ code { background: var(--neutral-bg); padding: 1px 5px; border-radius: 4px; font
 .md h2 { font-size: 26px; margin-top: 44px; } .md table { margin: 16px 0; display: block; overflow-x: auto; } .md td { white-space: normal; }
 .md p, .md li { font-size: 16.5px; line-height: 1.75; }
 @media (max-width: 640px) { nav { gap: 14px; } nav a { font-size: 13.5px; } .toc { position: static; } h2 { font-size: 24px; } }
+.signup { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; background: linear-gradient(135deg, var(--ok-bg), color-mix(in srgb, var(--c3) 12%, var(--surface))); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+.signup h3 { margin: 0 0 6px; font-size: 22px; font-family: var(--font-serif), Georgia, serif; }
+.signup form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.signup input[type=email] { flex: 1 1 220px; font: inherit; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.signup button.primary { font: inherit; font-weight: 600; padding: 11px 18px; border-radius: 10px; border: 0; background: var(--ink); color: var(--page); cursor: pointer; }
+.signup .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.signup .ok-msg { margin: 0; }
+@media (max-width: 720px) { .signup { grid-template-columns: 1fr; } }
+ul.plist { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+ul.plist li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.faq h3 { margin-top: 22px; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.vcard { padding: 16px; } .vcard .name { font-size: 15.5px; }
+.verdict-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.tester { display: grid; gap: 14px; }
+.tester select, .tester input { font: inherit; font-size: 14.5px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.trow { display: grid; grid-template-columns: 200px 1fr; gap: 12px; align-items: center; } .trow.top { align-items: start; } .trow > label { font-weight: 600; font-size: 14.5px; }
+.conds { display: grid; gap: 8px; }
+.crow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 14.5px; }
+.crow .x { margin-left: auto; border: 0; background: none; font-size: 20px; color: var(--ink-2); cursor: pointer; }
+.add { justify-self: start; border: 1px dashed var(--axis); background: none; border-radius: 8px; padding: 6px 12px; color: var(--ink-2); cursor: pointer; font: inherit; font-size: 14px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.chipbtn { font: inherit; font-size: 13.5px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chipbtn:hover { border-color: var(--c1); }
+.runbtn { font: inherit; font-weight: 650; padding: 11px 22px; border-radius: 10px; border: 0; background: var(--c1); color: #fff; cursor: pointer; }
+.runbtn:disabled { opacity: .6; }
+@media (max-width: 720px) { .trow { grid-template-columns: 1fr; } }

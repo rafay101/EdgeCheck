@@ -2,13 +2,16 @@ import "./globals.css";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SITE } from "@/lib/data";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: "swap", axes: ["opsz"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: "EdgeCheck: trading strategies that survived an honest backtest",
-  description: "42 trading strategies tested on 18 years of data with costs and an unseen second half. The 13 worth knowing about, explained in full with the research behind them.",
+  description: "56 trading strategies tested on 18 years of data with costs and an unseen second half. An honest verdict on each, with the research behind it.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -19,9 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <Link href="/" className="brand"><span className="mark">↗</span>EdgeCheck</Link>
             <nav>
-              <Link href="/#strategies">Strategies</Link>
-              <Link href="/dropped/">What failed</Link>
-              <Link href="/research/">Research</Link>
+              <Link href="/strategies/">All strategies</Link>
+              <Link href="/test/">Test your own</Link>
+                            <Link href="/research/">Research</Link>
               <Link href="/method/">How we test</Link>
             </nav>
           </div>
@@ -33,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p>Returns are in US dollars from US-listed funds and include dividends. UK investors would normally use UCITS funds tracking the same indices; returns in pounds differ with the exchange rate.</p>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );

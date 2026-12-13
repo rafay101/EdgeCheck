@@ -169,9 +169,45 @@ def with_cost(c, fn):
     try: return fn()
     finally: E.COST = 0.001; DZ.COST = 0.001
 
+
+
+# ---------- every other strategy, built from run.py's registries ----------
+def _registries():
+    src = open(__file__.replace("analysis.py", "run.py")).read()
+    ns = {}
+    head = src[:src.index("def pack(")]
+    exec(head, ns)
+    d0 = src.index("import design as DZ"); d1 = src.index("for sid, name, fam, fn, p, rules in DESIGNED")
+    exec(src[d0:d1], ns)
+    return ns["PORT"], ns["SINGLE"], ns["DESIGNED"]
+
+def build_overnight():
+    o = load("SPY")
+    on = (o.open.shift(-1) / o.close - 1)
+    d = on.shift(1).reindex(idx).fillna(0) - 2 * 0.0002
+    d = d[d.index >= pd.Timestamp(START)]
+    eq = (1 + d).cumprod(); eq = pd.concat([pd.Series({eq.index[0] - pd.Timedelta(days=1): 1.0}), eq])
+    H = pd.DataFrame({"SPY": 1.0}, index=eq.index)
+    return norm(eq), H
+
+def register_all():
+    PORT, SINGLE, DESIGNED = _registries()
+    for sid, name, fam, origin, fn, syms, freq, bench, rules in PORT:
+        if sid not in STRATS: STRATS[sid] = dict(build=(lambda fn=fn, syms=syms, freq=freq: from_weights(fn, syms, freq)), variants=None)
+    for sid, name, fam, origin, fn, rules in SINGLE:
+        if sid not in STRATS: STRATS[sid] = dict(build=(lambda fn=fn: from_pos(fn)), variants=None)
+    for sid, name, fam, fn, p, rules in DESIGNED:
+        if sid not in STRATS: STRATS[sid] = dict(build=(lambda fn=fn, p=p: from_design(fn(*p))), variants=None)
+    STRATS.setdefault("overnight", dict(build=build_overnight, variants=None))
+
+
 if __name__ == "__main__":
     import sys
+    register_all()
     only = sys.argv[1:] or list(STRATS)
+    if only == ["--missing"]:
+        done = set(json.load(open("analysis.json")))
+        only = [k for k in STRATS if k not in done]
     spy_eq, _ = STRATS["bh_spy"]["build"]()
     out = {}
     try: out = json.load(open("analysis.json"))

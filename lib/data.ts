@@ -8,7 +8,7 @@ export type Strategy = {
   id: string; name: string; family: string; origin: string; rules: string; benchmark: string; kind: "portfolio" | "single";
   stats: Stats; bench: Stats; halves: (Stats | null)[]; bench_halves: (Stats | null)[]; dsr: number; verdict: string;
   curve: [string, number][]; bench_curve: [string, number][]; per_asset?: PerAsset[]; beat_count?: number; sharpe_beat_count?: number;
-  trades?: number; exposure?: number; rebalances?: number; designed?: boolean;
+  trades?: number; exposure?: number; rebalances?: number; designed?: boolean; viral?: boolean;
 };
 export type Meta = { start: string; split: string; end: string; cost: number; n_trials: number; generated: string; assets: string[] };
 export type Analysis = {
@@ -26,7 +26,7 @@ export type Analysis = {
 export type Evidence = { text: string; source: string; url: string };
 export type Explainer = {
   tagline: string; summary: string; how: string[]; why: string[]; evidence: Evidence[]; our_result: string[];
-  risks: string[]; how_to_run: string[]; who_for: string;
+  risks: string[]; how_to_run: string[]; who_for: string; faq?: { q: string; a: string }[];
 };
 
 const data = raw as unknown as { meta: Meta; strategies: Strategy[] };
@@ -48,6 +48,19 @@ export const KEPT = GROUPS.flatMap((g) => g.ids);
 export const kept = KEPT.map((id) => byId(id)!);
 export const spy = byId("bh_spy")!;
 export const dropped = all.filter((s) => s.id !== "bh_spy" && !KEPT.includes(s.id));
+export const viral = all.filter((s) => s.viral);
+export const isKept = (id: string) => id === "bh_spy" || KEPT.includes(id);
+export const SITE = "https://edgecheck-uk.vercel.app";
+/** Short reason a strategy failed the keep rule, computed from its numbers. */
+export function failReason(s: Strategy): string {
+  const bs = s.benchmark === "QQQ" ? 0.69 : spy.stats.sharpe;
+  const out: string[] = [];
+  if (s.stats.sharpe < bs + 0.07) out.push(`return per unit of risk (Sharpe ${s.stats.sharpe.toFixed(2)}) no better than holding (${bs.toFixed(2)})`);
+  if (s.stats.maxdd < spy.stats.maxdd * (2 / 3)) out.push(`worst fall of ${(s.stats.maxdd * 100).toFixed(0)}%`);
+  const h = s.halves.map((x) => x?.sharpe ?? 0);
+  if (Math.min(...h) <= 0.4) out.push(`weak in ${h[0] <= 0.4 && h[1] <= 0.4 ? "both halves" : h[0] <= 0.4 ? "2008–2017" : "2017–2026"} (Sharpe ${Math.min(...h).toFixed(2)})`);
+  return out.join("; ");
+}
 export const groupOf = (id: string) => GROUPS.find((g) => g.ids.includes(id));
 
 export const pct = (x: number | null | undefined, d = 1) => (x == null ? "–" : `${(x * 100).toFixed(d)}%`);

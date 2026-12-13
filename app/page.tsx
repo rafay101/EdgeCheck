@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Spark from "@/components/Spark";
 import { RiskMap } from "@/components/charts";
-import { GROUPS, all, kept, spy, dropped, byId, explainers, analysis, meta, pct, num } from "@/lib/data";
+import Signup from "@/components/Signup";
+import { GROUPS, all, kept, spy, dropped, viral, byId, explainers, analysis, failReason, meta, pct, num } from "@/lib/data";
 
 export default function Home() {
   const tested = all.filter((s) => s.id !== "bh_spy").length;
@@ -65,6 +66,26 @@ export default function Home() {
             </div>
           ))}
         </section>
+
+        <section>
+          <div className="group-head"><h2>The viral ones, tested</h2><Link href="/strategies/">All {all.length - 1} strategies →</Link></div>
+          <p className="sub">Strategies from Reddit, TikTok and YouTube, run through exactly the same test. None made our list, but the leveraged ones are worth understanding before you try them.</p>
+          <div className="vgrid">
+            {[...viral].sort((a, b) => b.stats.cagr - a.stats.cagr).map((s) => (
+              <Link key={s.id} href={`/s/${s.id}/`} className="card scard vcard">
+                <div className="name">{s.name}</div>
+                <div className="row">
+                  <div className="mini"><div className="k">Return</div><div className="v">{pct(s.stats.cagr)}</div></div>
+                  <div className="mini"><div className="k">Worst fall</div><div className="v">{pct(s.stats.maxdd, 0)}</div></div>
+                  <div className="mini"><div className="k">Sharpe</div><div className="v">{num(s.stats.sharpe)}</div></div>
+                </div>
+                <div className="tiny muted">Failed on {failReason(s)}</div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section style={{ marginTop: 48 }}><Signup /></section>
 
         <section>
           <h2>All kept strategies side by side</h2>
