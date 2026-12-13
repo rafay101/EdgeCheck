@@ -85,6 +85,23 @@ for sid, name, fam, origin, fn, rules in SINGLE:
     head.update(id=sid, name=name, family=fam, origin=origin, rules=rules, benchmark="SPY", kind="single", per_asset=per)
     results.append(head); print(sid, round(head["stats"]["cagr"]*100,1), round(head["stats"]["sharpe"],2), f"{time.time()-T0:.0f}s", flush=True)
 
+
+# ---- strategies designed on 2008-2017 only, settings frozen, then tested on 2017-2026 ----
+import design as DZ
+DESIGNED = [
+ ("new_levtrend","Leveraged trend (1.5x above 200-day)","Trend following",DZ.lev_trend,(1.5,200),"Hold 1.5x SPY (borrowing at T-bill rate + 0.5%) while SPY is above its 200-day average; otherwise IEF if it beat SHY over 3 months, else SHY. Checked daily."),
+ ("new_voltlev","Volatility-targeted leverage","Volatility",DZ.voltarget_lev,(0.25,1.5),"Above the 200-day average, hold SPY at 25% / (20-day volatility), capped at 1.5x; below it, SHY. Checked daily."),
+ ("new_rotlev","Risk-scaled momentum rotation","Momentum",DZ.rot_lev,(0.15,1.5),"Top-3 momentum rotation (SPY, QQQ, IWM, EFA, EEM, TLT, GLD, VNQ by 3/6/12-month return, losers vs cash go to SHY), scaled each month to 15% volatility, capped at 1.5x."),
+ ("new_trenddip","Trend core plus dip leverage","Mean reversion",DZ.trend_dip,(0.5,),"1x SPY above the 200-day average (IEF below it), stepping up to 1.5x during RSI(2) < 10 dips until the close is above the 5-day average."),
+]
+for sid, name, fam, fn, p, rules in DESIGNED:
+    eq = DZ.run(fn(*p)); eq = eq / eq.iloc[0]
+    beq = buy_hold("SPY", START).reindex(eq.index).ffill(); beq = beq / beq.iloc[0]
+    r = pack(eq, beq, {})
+    r.update(id=sid, name=name, family=fam, origin="New idea (designed on 2008-17, tested on 2017-26)", rules=rules, benchmark="SPY", kind="portfolio",
+             curve=monthly_curve(eq), bench_curve=monthly_curve(beq), designed=True)
+    results.append(r); print(sid, round(r["stats"]["cagr"]*100,1), round(r["stats"]["sharpe"],2), flush=True)
+
 # overnight (special: low cost assumption)
 o = load("SPY")
 on = (o.open.shift(-1) / o.close - 1)  # held t->t+1 overnight, realised at t+1 open
@@ -99,7 +116,7 @@ results.append(r)
 
 # deflated Sharpe across all trials (strategies x assets tested)
 srs = [x["stats"]["sharpe"] for x in results]
-n_trials = len(PORT) + 1 + len(SINGLE) * len(ASSETS) + 24 + 8  # + earlier rotation variants and pattern types
+n_trials = len(PORT) + 1 + len(SINGLE) * len(ASSETS) + 24 + 8 + 23  # + earlier rotation variants, pattern types, design grid
 var = float(np.var(srs))
 for x in results:
     s = x["stats"]

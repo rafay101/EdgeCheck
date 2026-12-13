@@ -6,7 +6,7 @@ export type Strategy = {
   id: string; name: string; family: string; origin: string; rules: string; benchmark: string; kind: "portfolio" | "single";
   stats: Stats; bench: Stats; halves: (Stats | null)[]; bench_halves: (Stats | null)[]; dsr: number; verdict: string;
   curve: [string, number][]; bench_curve: [string, number][]; per_asset?: PerAsset[]; beat_count?: number; sharpe_beat_count?: number;
-  trades?: number; exposure?: number; rebalances?: number;
+  trades?: number; exposure?: number; rebalances?: number; designed?: boolean;
 };
 export type Meta = { start: string; split: string; end: string; cost: number; n_trials: number; generated: string; assets: string[] };
 

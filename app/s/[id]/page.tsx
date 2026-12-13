@@ -31,6 +31,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <p><Verdict v={s.verdict} /> <span className="muted small" style={{ marginLeft: 8 }}>{s.family} · {s.origin}</span></p>
       <p className="lead">{VERDICT_INFO[s.verdict]?.text}</p>
 
+      {s.designed && (
+        <div className="note">
+          <b>Designed on EdgeCheck.</b> We chose this rule&apos;s settings from a small grid using {meta.start.slice(0, 4)}–{meta.split.slice(0, 4)} data only, then froze them.
+          The {meta.split.slice(0, 4)}–{meta.end.slice(0, 4)} columns below are a true unseen test. Leverage is modelled as borrowing at the T-bill rate plus 0.5% a year.
+        </div>
+      )}
       <h2>The rule</h2>
       <div className="card">{s.rules}</div>
 

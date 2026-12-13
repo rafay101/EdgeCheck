@@ -6,7 +6,7 @@ import { strategies, pct, num, VERDICT_INFO, type Strategy } from "@/lib/data";
 
 type F = { family?: string; origin?: string; verdict?: string; sort?: string; dir?: "asc" | "desc" };
 
-const originGroup = (o: string) => (o === "New idea" ? "New idea" : o.startsWith("Retail") || o === "TradingPal-style" ? "Retail" : o === "Benchmark" || o === "Classic" ? "Benchmark" : "Published");
+const originGroup = (o: string) => (o.startsWith("New idea") ? "New idea" : o.startsWith("Retail") || o === "TradingPal-style" ? "Retail" : o === "Benchmark" || o === "Classic" ? "Benchmark" : "Published");
 const enc = (f: F) => btoa(JSON.stringify(f)).replace(/=+$/, "");
 const dec = (s: string | null): F => { try { return s ? JSON.parse(atob(s)) : {}; } catch { return {}; } };
 
