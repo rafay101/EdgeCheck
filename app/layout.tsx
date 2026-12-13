@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "EdgeCheck: which trading strategies actually work?",
-  description: "40 trading strategies backtested honestly over 18 years, with costs, an out-of-sample split and a deflated Sharpe ratio.",
+  description: "38 trading strategies backtested honestly over 18 years, with costs, an out-of-sample split and a deflated Sharpe ratio.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
