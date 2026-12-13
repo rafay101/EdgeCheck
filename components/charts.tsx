@@ -22,13 +22,13 @@ function useHover(n: number, W: number, L: number, R: number) {
 
 /** Time-series chart: lines or areas over shared dates, optional log scale, optional exposure band, hover crosshair + tooltip. */
 export function TimeChart({ dates, series, log = false, fmt, height = 300, band, bandLabel, endLabels = true, zero = false, refLine, title }: {
-  dates: string[]; series: Series[]; log?: boolean; fmt: "money" | "pct" | "pct0"; height?: number; band?: number[]; bandLabel?: string;
+  dates: string[]; series: Series[]; log?: boolean; fmt: "money" | "pct" | "pct0" | "num"; height?: number; band?: number[]; bandLabel?: string;
   endLabels?: boolean; zero?: boolean; refLine?: number; title: string;
 }) {
   const W = 960, H = height, L = 56, R = endLabels ? 118 : 16, T = 12, B = 26;
   const n = dates.length;
   const { ref, hi, onMove, onLeave } = useHover(n, W, L, R);
-  const f = (v: number) => (fmt === "money" ? `${v >= 10 ? v.toFixed(1) : v.toFixed(2)}×` : `${(v * 100).toFixed(fmt === "pct0" ? 0 : 1)}%`);
+  const f = (v: number) => fmt === "num" ? v.toLocaleString("en-GB", { maximumFractionDigits: v < 10 ? 3 : v < 1000 ? 1 : 0 }) : (fmt === "money" ? `${v >= 10 ? v.toFixed(1) : v.toFixed(2)}×` : `${(v * 100).toFixed(fmt === "pct0" ? 0 : 1)}%`);
   const vals = series.flatMap((s) => s.values.filter((v): v is number => v != null));
   let lo = Math.min(...vals, zero ? 0 : Infinity, refLine ?? Infinity), hv = Math.max(...vals, zero ? 0 : -Infinity, refLine ?? -Infinity);
   const tf = (v: number) => (log ? Math.log(v) : v);
@@ -40,7 +40,7 @@ export function TimeChart({ dates, series, log = false, fmt, height = 300, band,
       const decs = Math.log10(hv / lo);
       const mults = decs > 2 ? [1] : decs > 1 ? [1, 3] : decs > 0.5 ? [1, 2, 5] : [1, 1.5, 2, 3, 4, 5, 6, 8];
       const out: number[] = [];
-      for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hv)); e++) for (const m of mults) { const t = +(m * Math.pow(10, e)).toPrecision(3); if (t > lo && t < hv) out.push(t); }
+      for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hv)); e++) for (const m of (fmt === "num" && decs < 0.5 ? [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9] : mults)) { const t = +(m * Math.pow(10, e)).toPrecision(3); if (t > lo && t < hv) out.push(t); }
       return out;
     }
     const span = hv - lo, raw = span / 5, mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -61,9 +61,9 @@ export function TimeChart({ dates, series, log = false, fmt, height = 300, band,
   return (
     <div className="chart">
       <svg ref={ref} viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={title} onPointerMove={onMove} onPointerLeave={onLeave} style={{ display: "block", touchAction: "pan-y" }}>
-        {runs.map(([a, b, v], k) => v > 0.02 && (
-          <rect key={k} x={x(a)} y={T} width={Math.max(1, x(b) - x(a) + (W - L - R) / n)} height={H - T - B} fill="var(--c1)" opacity={Math.min(1, v) * 0.13} />
-        ))}
+        <g opacity={0.13}>{runs.map(([a, b, v], k) => v > 0.02 && (
+          <rect key={k} x={x(a)} y={T} width={Math.max(1, x(b) - x(a) + (W - L - R) / n)} height={H - T - B} fill="var(--c1)" opacity={Math.min(1, v)} />
+        ))}</g>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={t === 0 ? "var(--axis)" : "var(--grid)"} />

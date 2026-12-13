@@ -8,16 +8,16 @@ export type Honesty = { score: number; label: "Robust" | "Mixed" | "Fragile"; ch
 export type CStrategy = {
   id: string; uid: string; handle: string; title: string; desc: string; rule: Rule; created: string;
   status: "live" | "hidden" | "removed"; reports: string[]; followers: string[]; clonedFrom?: string; bt: BtSummary; honesty: Honesty;
-  lastPos?: number; lastSignal?: string;
+  lastPos?: number; lastSignal?: string; private?: boolean;
 };
 
 export const newId = () => randomBytes(5).toString("hex");
 export const sKey = (id: string) => `strategies/${id}.json`;
 export const getStrategy = (id: string) => readJSON<CStrategy>(sKey(id));
 export const saveStrategy = (s: CStrategy) => writeJSON(sKey(s.id), s);
-export async function allStrategies(includeHidden = false) {
+export async function allStrategies(includeHidden = false, viewer?: string) {
   const a = await readAll<CStrategy>("strategies/");
-  return a.filter((s) => s.status !== "removed" && (includeHidden || s.status === "live")).sort((x, y) => y.created.localeCompare(x.created));
+  return a.filter((s) => s.status !== "removed" && (includeHidden || s.status === "live") && (!s.private || includeHidden || s.uid === viewer)).sort((x, y) => y.created.localeCompare(x.created));
 }
 
 // ---- moderation -------------------------------------------------------------

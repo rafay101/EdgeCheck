@@ -1,0 +1,8 @@
+{
+  "name": "edgecheck-desktop",
+  "productName": "EdgeCheck",
+  "version": "1.0.0",
+  "description": "EdgeCheck for macOS",
+  "main": "main.js",
+  "private": true
+}

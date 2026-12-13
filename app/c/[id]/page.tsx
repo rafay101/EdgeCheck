@@ -10,7 +10,7 @@ import { pct, spct, byId } from "@/lib/data";
 import { TimeChart } from "@/components/charts";
 import HonestyBadge from "@/components/HonestyBadge";
 import StratActions from "@/components/StratActions";
-import { isAdmin } from "@/lib/auth";
+import { isAdmin, currentUser } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +24,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const { id } = await params;
   const s = await getStrategy(id);
   if (!s || s.status === "removed" || (s.status === "hidden" && !(await isAdmin()))) notFound();
+  if (s.private && (await currentUser())?.id !== s.uid) notFound();
   const a = assetInfo(s.rule.asset)!;
   const p = (await paperFor([s]))[s.id];
   const bt = backtest(s.rule);
@@ -37,6 +38,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <h1 style={{ marginBottom: 6 }}>{s.title}</h1>
         <p className="small muted">by <Link href={`/u/${s.handle}/`}>@{s.handle}</Link> · published {s.created.slice(0, 10)}
           {parent && <> · cloned from <Link href={`/c/${parent.id}/`}>{parent.title}</Link></>}{builtin && <> · tweaked from <Link href={`/s/${builtin.id}/`}>{builtin.name}</Link></>}</p>
+        {s.private && <div className="callout">🔒 <b>Private.</b> Only you can see this strategy. It is still paper-traded every day.</div>}
         {s.status === "hidden" && <div className="callout amber">This strategy is hidden while a moderator reviews reports about it.</div>}
         {s.desc && <p className="lead" style={{ fontSize: 17 }}>{s.desc}</p>}
         <StratActions id={s.id} followers={s.followers.length} cloneHref={clone} />

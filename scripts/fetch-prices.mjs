@@ -1,7 +1,7 @@
 // Build step: download daily adjusted closes for the "test your own rule" tool into data/private/prices.json.
 // The file is not committed; if the download fails the build continues and the tool reports it is unavailable.
 import fs from "node:fs";
-const A = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "GLD", "VNQ", "SHY", "ISF.L", "BTC-USD", "GBPUSD=X", "EURUSD=X"];
+const A = ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "GLD", "VNQ", "SHY", "ISF.L", "BTC-USD", "GC=F", "SLV", "SI=F", "GBPUSD=X", "EURUSD=X", "USDJPY=X", "EURGBP=X", "AUDUSD=X", "USDCAD=X", "USDCHF=X", "NZDUSD=X"];
 const p2 = Math.floor(Date.now() / 1000);
 async function get(sym) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?period1=1009843200&period2=${p2}&interval=1d&events=div,split`;

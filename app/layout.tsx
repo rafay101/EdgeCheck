@@ -1,6 +1,6 @@
 import "./globals.css";
 import Link from "next/link";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/lib/data";
@@ -9,7 +9,13 @@ import NavUser from "@/components/NavUser";
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: "swap", axes: ["opsz"] });
 
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f5f1" }, { media: "(prefers-color-scheme: dark)", color: "#0c0e12" }] };
+
 export const metadata: Metadata = {
+  applicationName: "EdgeCheck",
+  appleWebApp: { capable: true, title: "EdgeCheck", statusBarStyle: "default" },
+  openGraph: { siteName: "EdgeCheck", type: "website", locale: "en_GB" },
+  twitter: { card: "summary_large_image" },
   metadataBase: new URL(SITE),
   title: "EdgeCheck: trading strategies that survived an honest backtest",
   description: "56 trading strategies tested honestly, plus a community where your own rules are paper-traded live. tested on 18 years of data with costs and an unseen second half. An honest verdict on each, with the research behind it.",

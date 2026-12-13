@@ -18,7 +18,7 @@ export default async function Page({ params }: { params: Promise<{ handle: strin
   const u = await userByHandle(handle);
   if (!u || u.banned) notFound();
   const me = await currentUser();
-  const all = await allStrategies();
+  const all = await allStrategies(false, me?.id);
   const mine = all.filter((s) => s.uid === u.id);
   const following = all.filter((s) => u.follows.includes(s.id) && s.uid !== u.id);
   const P = await paperFor(mine);
@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ handle: strin
         {mine.length === 0 ? <p className="muted">No strategies yet.</p> : <div className="grid3">{mine.map((s) => { const p = P[s.id]; return (
           <Link key={s.id} href={`/c/${s.id}/`} className="card ccard">
             <div style={{ display: "flex", justifyContent: "space-between" }}><span className="tiny muted">{assetInfo(s.rule.asset)?.short} · {s.created.slice(0, 10)}</span><HonestyBadge h={s.honesty} /></div>
-            <h3>{s.title}</h3>
+            <h3>{s.private ? "🔒 " : ""}{s.title}</h3>
             <div className="small muted">Backtest {pct(s.bt.cagr)}/yr vs {pct(s.bt.bcagr)}</div>
             <div className="small">{p && p.days > 0 ? <>Live: <b className={p.ret >= 0 ? "pos" : "neg"}>{spct(p.ret)}</b> vs {spct(p.bhRet)}</> : "Live results from the next close"}</div>
           </Link>); })}</div>}

@@ -19,7 +19,7 @@ export async function GET(req: Request) {
   const sec = process.env.CRON_SECRET;
   if (sec && req.headers.get("authorization") !== `Bearer ${sec}`) return new Response("unauthorised", { status: 401 });
   const P = await latestPrices(); if (!P) return Response.json({ ok: false, error: "no prices" }, { status: 503 });
-  const list = await allStrategies();
+  const list = (await allStrategies(true)).filter((s) => s.status === "live");
   const traded: { title: string; id: string; side: string; asset: string }[] = [];
   let mails = 0;
   for (const s of list) {

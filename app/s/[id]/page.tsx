@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { TimeChart, Holdings, AnnualBars } from "@/components/charts";
 import Signup from "@/components/Signup";
 import Platforms from "@/components/Platforms";
-import { cloneHref } from "@/lib/clone";
+import { cloneHref, acrossMarkets } from "@/lib/clone";
 import { all, byId, spy, KEPT, analysis, explainers, groupOf, isKept, failReason, meta, pct, spct, num, SITE, ASSET_COLOR, ASSET_NAME, type Stats } from "@/lib/data";
 
 const IDS = ["bh_spy", ...KEPT, ...all.filter((q) => q.id !== "bh_spy" && !KEPT.includes(q.id)).map((q) => q.id)];
@@ -207,6 +207,16 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <div className="callout"><b>Who it suits.</b> {x.who_for}</div>
         <p className="tiny muted" style={{ marginTop: 14 }}>General information, not personal advice. Tax treatment depends on your circumstances and can change.</p>
       </section>
+
+      {acrossMarkets(s.id) && (() => { const rows = acrossMarkets(s.id)!; const n = rows.filter((r) => r.pass).length; return (
+        <section id="markets">
+          <h2>The same rule on {rows.length} other markets</h2>
+          <p className="muted narrow">Does it only work on the S&amp;P 500, or is it a general idea? Here it is unchanged on stocks, gold, silver, Bitcoin and currencies. It passes our keep test on <b>{n} of {rows.length}</b>.</p>
+          <div className="card scroll" style={{ padding: 0 }}><table>
+            <thead><tr><th>Market</th><th className="n">Rule / yr</th><th className="n">Holding / yr</th><th className="n">Sharpe</th><th className="n">Holding</th><th className="n">Worst fall</th><th className="n">Holding</th><th>Keep test</th><th></th></tr></thead>
+            <tbody>{rows.map((r) => <tr key={r.a.sym}><td><a href={`/a/${r.a.slug}/`}>{r.a.short}</a></td><td className="n"><b>{pct(r.cagr)}</b></td><td className="n muted">{pct(r.bcagr)}</td><td className="n"><b>{r.sharpe.toFixed(2)}</b></td><td className="n muted">{r.bsharpe.toFixed(2)}</td><td className="n"><b>{pct(r.maxdd, 0)}</b></td><td className="n muted">{pct(r.bmaxdd, 0)}</td>
+              <td>{r.pass ? <span className="badge good">Passes</span> : <span className="badge neutral">No</span>}</td><td><a className="chipbtn" href={r.href}>Tweak</a></td></tr>)}</tbody></table></div>
+        </section>); })()}
 
       {s.per_asset && (
         <section>

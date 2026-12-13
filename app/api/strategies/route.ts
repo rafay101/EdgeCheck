@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   const b = await req.json().catch(() => null); if (!b) return Response.json({ error: "Bad request." }, { status: 400 });
   const title = cleanText(b.title, 70), desc = cleanText(b.desc, 600);
   if (title.length < 4) return Response.json({ error: "Give it a name of at least 4 characters." }, { status: 400 });
-  const bad = moderate(title + " " + desc); if (bad) return Response.json({ error: bad }, { status: 400 });
+  const bad = b.private === true ? null : moderate(title + " " + desc); if (bad) return Response.json({ error: bad }, { status: 400 });
   const rule = parseRule(b.rule ?? {}); if (typeof rule === "string") return Response.json({ error: rule }, { status: 400 });
   const today = new Date().toISOString().slice(0, 10);
   const pt = u.postsToday?.d === today ? u.postsToday.n : 0;
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   const r = backtest(rule); if (!r) return Response.json({ error: "The tester is temporarily unavailable." }, { status: 503 });
   const bt = summarise(r);
   const clonedFrom = typeof b.clonedFrom === "string" && /^[a-z0-9_]{1,40}$/.test(b.clonedFrom) ? b.clonedFrom : undefined;
-  const s: CStrategy = { id: newId(), uid: u.id, handle: u.handle, title, desc, rule, created: new Date().toISOString(), status: "live", reports: [], followers: [u.id], clonedFrom, bt, honesty: honesty(rule, bt) };
+  const s: CStrategy = { id: newId(), uid: u.id, handle: u.handle, title, desc, rule, created: new Date().toISOString(), status: "live", reports: [], followers: [u.id], clonedFrom, private: b.private === true, bt, honesty: honesty(rule, bt) };
   await saveStrategy(s);
   u.postsToday = { d: today, n: pt + 1 }; if (!u.follows.includes(s.id)) u.follows.push(s.id);
   await saveUser(u);

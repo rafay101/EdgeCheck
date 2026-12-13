@@ -45,14 +45,20 @@ export default async function Page({ params }: { params: Promise<{ m: string }> 
 
       {lead.s && <section style={{ marginTop: 18 }}>
         <div className="grid4">
-          {snaps.map(({ a, s }) => s && <div key={a.sym} className="tile"><div className="k">{a.short}</div><div className="v">{fmt(s.last)}</div>
-            <div className="s"><span className={s.d1 >= 0 ? "pos" : "neg"}>{spct(s.d1, 2)}</span> today · <span className={s.y1 >= 0 ? "pos" : "neg"}>{spct(s.y1)}</span> 1 yr</div></div>)}
+          {snaps.slice(0, 3).map(({ a, s }) => s && <Link key={a.sym} href={`/a/${a.slug}/`} className="tile ccard"><div className="k">{a.short}</div><div className="v">{fmt(s.last)}</div>
+            <div className="s"><span className={s.d1 >= 0 ? "pos" : "neg"}>{spct(s.d1, 2)}</span> today · <span className={s.y1 >= 0 ? "pos" : "neg"}>{spct(s.y1)}</span> 1 yr</div></Link>)}
           <div className="tile"><div className="k">Trend ({lead.a.short})</div><div className={`v ${lead.s.above200 ? "pos" : "neg"}`} style={{ fontSize: 24 }}>{lead.s.above200 ? "Uptrend" : "Downtrend"}</div>
             <div className="s">{lead.s.above200 ? "Above" : "Below"} its 200-day average · {pct(lead.s.offHigh)} from its 1-year high · RSI {lead.s.rsi.toFixed(0)}</div></div>
         </div>
+        <div className="card scroll" style={{ padding: 0, marginTop: 16 }}><table>
+          <thead><tr><th>{mk.key === "forex" ? "Pair" : "Market"}</th><th className="n">Last</th><th className="n">Today</th><th className="n">1 week</th><th className="n">1 month</th><th className="n">1 year</th><th>Trend</th><th className="n">RSI</th><th></th></tr></thead>
+          <tbody>{snaps.map(({ a, s }) => s && <tr key={a.sym}><td><Link href={`/a/${a.slug}/`}><b>{a.short}</b></Link><div className="tiny muted">{a.name}</div></td><td className="n">{fmt(s.last)}</td>
+            {[s.d1, s.w1, s.m1, s.y1].map((v, i) => <td key={i} className={`n ${v >= 0 ? "pos" : "neg"}`}>{spct(v, i === 0 ? 2 : 1)}</td>)}
+            <td><span className={`badge ${s.above200 ? "good" : "bad"}`}>{s.above200 ? "Up" : "Down"}</span></td><td className="n">{s.rsi.toFixed(0)}</td><td><Link className="chipbtn" href={`/a/${a.slug}/`}>In depth</Link></td></tr>)}</tbody>
+        </table></div>
         <div className="card" style={{ marginTop: 16 }}>
           <TimeChart title={`${lead.a.short}, last 12 months`} dates={lead.s.yr.map((r) => r[0])} fmt="pct" height={240} refLine={0}
-            series={snaps.filter((x) => x.s).map(({ a, s }, i) => ({ label: a.short, color: `var(--c${i + 1})`, values: s!.yr.map((r) => r[1] - 1), width: i ? 1.6 : 2.4 }))} />
+            series={snaps.filter((x) => x.s).slice(0, 4).map(({ a, s }, i) => ({ label: a.short, color: `var(--c${i + 1})`, values: s!.yr.map((r) => r[1] - 1), width: i ? 1.6 : 2.4 }))} />
           <p className="tiny muted" style={{ margin: "8px 0 0" }}>Change over the last 12 months, to the {lead.s.date} close. Trend signals describe the past, not the future.</p>
         </div>
       </section>}

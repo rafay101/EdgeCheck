@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 
-const M: [string, string][] = [["us", "US stocks"], ["uk", "UK stocks"], ["crypto", "Crypto"], ["gold", "Gold"], ["forex", "Forex"]];
+import { MARKETS } from "@/lib/markets";
+const M: [string, string][] = MARKETS.map((m) => [m.key, m.name]);
 
 export default function Signup({ compact = false, market }: { compact?: boolean; market?: string }) {
   const [email, setEmail] = useState("");
