@@ -32,7 +32,7 @@ def atr(df, n):
     return tr.ewm(alpha=1/n, adjust=False).mean()
 
 # ---------- simulation ----------
-def sim_weights(weight_fn, syms, freq="M", start=START):
+def sim_weights(weight_fn, syms, freq="M", start=START, rec=None):
     """weight_fn(date_index_position, closes_df) -> dict weights decided at that close."""
     px = panel(sorted(set(syms) | {"SHY"}))
     rets = px.pct_change().fillna(0.0)
@@ -48,12 +48,13 @@ def sim_weights(weight_fn, syms, freq="M", start=START):
                 nw = {k: v for k, v in nw.items() if v > 1e-9}
                 to = sum(abs(nw.get(k, 0) - w.get(k, 0)) for k in set(w) | set(nw))
                 if to > 1e-6:
-                    eq *= 1 - COST * to  # 0.1% on each unit bought and each unit sold
+                    eq *= 1 - globals()['COST'] * to  # 0.1% on each unit bought and each unit sold
                     turnover += to / 2; switches += 1
                 w = nw
         r = sum(v * rets[k].iat[i + 1] for k, v in w.items())
         eq *= 1 + r
         out.append((dates[i + 1], eq))
+        if rec is not None: rec.append((dates[i + 1], dict(w)))
         g = 1 + r
         w = {k: v * (1 + rets[k].iat[i + 1]) / g for k, v in w.items()} if g > 0 else w
     s = pd.Series(dict(out))

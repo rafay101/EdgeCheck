@@ -1,0 +1,998 @@
+{
+ "strategies": {
+  "bh_spy": {
+   "tagline": "Buy a fund that tracks the S&P 500, the 500 largest US companies, and never sell.",
+   "summary": "This is the yardstick every other strategy on EdgeCheck is measured against. Over 2008 to 2026 it returned 11.2% a year, more than any kept strategy except the two that use borrowed money, but it also fell 51% from peak to trough in 2008 to 2009. If you can sit through drops like that without selling, it is very hard to beat.",
+   "how": [
+    "Buy SPY (an S&P 500 tracker) with all the money you have set aside for this.",
+    "Reinvest any dividends.",
+    "Never sell because of market moves. Do nothing else."
+   ],
+   "why": [
+    "Owning the whole market means you get the long-run return of US companies, minus a tiny fee, without having to be right about anything. There are no signals to follow, so there is nothing to get wrong and almost no trading costs.",
+    "The research on everything else on this site is a warning about how hard it is to do better. Published market-beating effects tend to shrink once people know about them, and ordinary investors who trade a lot have historically done worse than those who sit still."
+   ],
+   "evidence": [
+    {
+     "text": "UK data from 1970, after inflation and in pounds: 100% equities returned 5.0% a year with 14.7% volatility, but its deepest fall was 56.1%.",
+     "source": "Monevator",
+     "url": "https://monevator.com/the-permanent-portfolio/"
+    },
+    {
+     "text": "Investing a lump sum at once beat spreading it over 3 months about 68% of the time globally (MSCI World, 1976-2022), and 68.1% of the time in the UK (FTSE All-Share, 1986-2022).",
+     "source": "Vanguard (2023)",
+     "url": "https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf"
+    },
+    {
+     "text": "66,465 US households, 1991-1996: the most active traders earned 11.4% a year while the market returned 17.9%.",
+     "source": "Barber & Odean (2000)",
+     "url": "https://ideas.repec.org/a/bla/jfinan/v55y2000i2p773-806.html"
+    },
+    {
+     "text": "Across 97 published stock-market patterns, returns were about 58% lower after publication than in the original studies.",
+     "source": "McLean & Pontiff (2016), CFA Institute digest",
+     "url": "https://rpc.cfainstitute.org/research/cfa-digest/2016/06/does-academic-research-destroy-stock-return-predictability-digest-summary"
+    }
+   ],
+   "our_result": [
+    "Full period 2008 to 2026: 11.2% a year, Sharpe ratio 0.55 (return per unit of risk), worst fall 51%. In the first half (2008 to 2017, which starts with the financial crisis) it made 9.5% a year with a Sharpe of 0.47. In the second half (2017 to 2026) it made 13.6% a year with a Sharpe of 0.68, a very strong run for US shares.",
+    "Its deflated Sharpe ratio (DSR) is 45%. Even plain buy and hold does not clear the usual 95% bar over just 18 years, which shows how noisy these numbers are. Use 45% as the baseline: a strategy with a DSR near 45% is not convincingly better than simply holding the market."
+   ],
+   "risks": [
+    "Deep crashes: a fall of around 50% has happened twice this century (2000 to 2002 and 2008 to 2009) and can take years to recover.",
+    "Behaviour: the biggest real-world risk is selling in a panic near the bottom and missing the recovery.",
+    "Concentration: it is one country's large companies only, and in recent years heavily weighted to a handful of very large technology firms.",
+    "Currency: for a UK investor the pound/dollar rate adds extra ups and downs unless you use a pound-hedged version."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF (one tracking the S&P 500 index) available on UK platforms; US-listed SPY itself is usually not offered to UK retail investors.",
+    "Pick a low-cost accumulating version so dividends are reinvested automatically.",
+    "Hold it in a Stocks and Shares ISA or SIPP so you never have to think about tax on gains or dividends.",
+    "Add money regularly (for example monthly) and do not trade in response to news.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Long-term investors who can genuinely ignore a 50% fall and want the simplest, cheapest option."
+  },
+  "6040": {
+   "tagline": "Keep 60% in US shares and 40% in medium-term US government bonds, and rebalance back to that split every month.",
+   "summary": "The classic balanced portfolio. It made 8.3% a year over 2008 to 2026 against 11.2% for the S&P 500, but its worst fall was 29% rather than 51%, and it was remarkably consistent across both halves of the test. It also had a slightly better return per unit of risk than shares alone.",
+   "how": [
+    "At the end of each month, look at the value of your shares fund (SPY) and your bond fund (IEF, 7 to 10 year US Treasuries).",
+    "Sell some of whichever has grown above its target and buy the other, so you are back to 60% shares and 40% bonds.",
+    "Repeat every month. Nothing else changes."
+   ],
+   "why": [
+    "For most of the last 25 years, government bonds tended to rise when shares fell, because bad economic news pushes investors towards safety and pushes interest rates down. Holding both smooths the ride, and rebalancing makes you sell a bit of what has done well and buy what has done badly.",
+    "That relationship is not guaranteed. When inflation is the main worry, as in 2022, shares and bonds can fall together, and the cushion disappears."
+   ],
+   "evidence": [
+    {
+     "text": "In 2022 a US 60/40 portfolio lost 16.1% and a global one 15.7%. The global 60/40 averaged 6.1% a year in the 10 years to 2022.",
+     "source": "Vanguard",
+     "url": "https://www.vanguard.ca/en/investor/insights/a_look_back_and_forward_at_the_6040_portfolio"
+    },
+    {
+     "text": "2022 was about an 18% loss for 60/40, the worst year since 1937. In 2008 60/40 lost about 14.2% while shares lost about 37%.",
+     "source": "Motley Fool (2023)",
+     "url": "https://www.fool.com/investing/2023/01/26/2022-was-the-worst-year-since-1937-for-this-invest"
+    },
+    {
+     "text": "The US stock-bond correlation was negative for the first two decades of this century but positive in the 1970s, 1980s and 1990s; inflation uncertainty is what flips it.",
+     "source": "AQR (2022/2023)",
+     "url": "https://www.aqr.com/insights/research/journal-article/a-changing-stock-bond-correlation?aqrPDF=1"
+    },
+    {
+     "text": "From 1965 to 2000 the stock-bond correlation was typically about +0.25, yet 60/40 still earned higher excess returns then than in the last 20 years.",
+     "source": "PGIM (2022)",
+     "url": "https://www.pgim.com:443/research/negative-correlation-dead-long-live-6040-portfolio"
+    },
+    {
+     "text": "UK data from 1970, after inflation: 60/40 returned 4.1% a year with 9.3% volatility; deepest fall 45.8%, longest time under water 11 years 11 months.",
+     "source": "Monevator",
+     "url": "https://monevator.com/the-permanent-portfolio/"
+    }
+   ],
+   "our_result": [
+    "Full period: 8.3% a year, Sharpe 0.63, worst fall 29%, compared with 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. The two halves were almost identical: 8.0% (Sharpe 0.61) in 2008 to 2017 and 8.6% (Sharpe 0.65) in 2017 to 2026. In the second half it trailed the S&P 500 by about 5 percentage points a year, the price of holding bonds through a strong stock market and the 2022 bond slump.",
+    "DSR 56%, a little above buy and hold's 45% but well short of proof. Read it as a sensible, lower-risk mix, not a source of extra return."
+   ],
+   "risks": [
+    "Inflation shocks: shares and bonds can fall together, as in 2022, so the bond half may not protect you.",
+    "Lower long-run return: in strong stock markets it will lag a 100% equity portfolio by a wide margin.",
+    "Long recoveries: on UK data since 1970 a 60/40 portfolio once took almost 12 years (after inflation) to get back to its previous peak.",
+    "Rising interest rates hurt bond prices, especially for longer-dated bonds."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF for the 60% and a US Treasury 7-10 year UCITS ETF for the 40%. A pound-hedged bond fund removes currency swings from the 'safe' half; some UK investors use a gilt fund instead, which is a different exposure from what we tested.",
+    "Rebalance on the last trading day of each month. Rebalancing quarterly or yearly is cheaper and usually gives similar results, though we only tested monthly.",
+    "Ready-made multi-asset funds with roughly a 60/40 mix exist and rebalance for you, though their exact holdings differ from this test.",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Investors who want a simple, hands-off portfolio and would rather give up some return than face a near-50% fall."
+  },
+  "perm": {
+   "tagline": "Split your money equally between US shares, long-term US government bonds, gold and cash, and rebalance monthly.",
+   "summary": "Harry Browne's Permanent Portfolio holds one asset for each kind of economy: boom, deflation, inflation and recession. It made only 6.3% a year over 2008 to 2026, but its worst fall was 19%, the smallest of any strategy we kept, and it was steady in both halves.",
+   "how": [
+    "At the end of each month, put 25% in SPY (US shares), 25% in TLT (US Treasuries over 20 years), 25% in GLD (gold) and 25% in SHY (1 to 3 year US Treasuries, our stand-in for cash).",
+    "If any holding has drifted from 25%, sell the excess and top up the others.",
+    "Repeat every month."
+   ],
+   "why": [
+    "The idea is that you do not need to forecast the economy. Shares do well in good times, long bonds in deflation and slumps, gold in inflation and crises, and cash is a reserve. In most environments at least one of the four is rising, which keeps losses small.",
+    "The cost is that three quarters of the money is never in shares, so in a long bull market it falls far behind. Long bonds are also very sensitive to interest rates, which hurt badly in 2022 and 2023."
+   ],
+   "evidence": [
+    {
+     "text": "Over the 40 years to around 2012 the four-way 25% portfolio compounded about 9.5% a year; its worst calendar year was about -5% (1981), and in 2008 it lost about 2% while shares fell almost 40%.",
+     "source": "AAII Journal",
+     "url": "https://www.aaii.com/journal/article/the-permanent-portfolio-using-allocation-to-build-and-protect-wealth"
+    },
+    {
+     "text": "UK data from 1970, after inflation: 4.2% a year with 6.8% volatility (Sharpe 0.62) and a deepest fall of 21.5%, against 4.1% and a 45.8% fall for 60/40. Its worst drawdown came in 2023, when long gilts had fallen 61% from their Covid-era peak.",
+     "source": "Monevator",
+     "url": "https://monevator.com/the-permanent-portfolio/"
+    },
+    {
+     "text": "The Permanent Portfolio mutual fund (PRPFX) is not the same thing: it holds silver, Swiss franc assets and property and resource shares, and charges 0.785% a year.",
+     "source": "StockAnalysis",
+     "url": "https://stockanalysis.com/quote/mutf/PRPFX"
+    },
+    {
+     "text": "Stocks and bonds fall together when inflation news dominates, as in 2022, which weakens the long-bond leg's protection.",
+     "source": "AQR (2022/2023)",
+     "url": "https://www.aqr.com/insights/research/journal-article/a-changing-stock-bond-correlation?aqrPDF=1"
+    }
+   ],
+   "our_result": [
+    "Full period: 6.3% a year, Sharpe 0.67, worst fall 19%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. The halves were steady: 5.9% (Sharpe 0.66) in 2008 to 2017 and 6.7% (Sharpe 0.68) in 2017 to 2026. In the second half it made roughly half the S&P 500's 13.6% a year.",
+    "DSR 63%, one of the higher scores on the site, but still well short of the 95% we would want before calling it a proven edge. Its strength is the smooth ride, not the return."
+   ],
+   "risks": [
+    "Much lower long-run returns than shares; over 20 or 30 years the gap compounds into a large amount of money.",
+    "Rising interest rates: the long-bond quarter can fall heavily, as UK and US long bonds did in 2022 and 2023.",
+    "Gold can go nowhere for a decade or more.",
+    "Behaviour: watching it lag a rising stock market for years makes many people abandon it at the wrong time."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF, a US Treasury 20+ year UCITS ETF, a physically backed gold ETC, and a short-dated (1-3 year) US Treasury UCITS ETF or a money-market fund for the cash quarter.",
+    "UK followers often swap in a global or UK equity fund and long-dated gilts to keep everything in pounds; that is a different test from ours.",
+    "Rebalance at month end, or less often to save costs (we only tested monthly).",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Cautious investors who value small, short drawdowns above return and will stick with it through long periods of lagging shares."
+  },
+  "rot3": {
+   "tagline": "Each month, hold the three best-performing of eight funds (shares, bonds, gold, property), and sit in cash instead of anything that is losing.",
+   "summary": "A monthly momentum rotation across eight ETFs. It made 11.1% a year over 2008 to 2026, close to the S&P 500's 11.2%, with a worst fall of 20% instead of 51%, and had the highest deflated Sharpe on the site. In 2017 to 2026 it still trailed the S&P 500 (10.8% against 13.6%), and the fund list was picked with some hindsight.",
+   "how": [
+    "On the last trading day of each month, for each of SPY (US large companies), QQQ (Nasdaq-100), IWM (US small companies), EFA (developed markets outside the US), EEM (emerging markets), TLT (long US Treasuries), GLD (gold) and VNQ (US property), work out its 3-month, 6-month and 12-month return.",
+    "Average those three numbers to get each fund's score.",
+    "Pick the three funds with the highest scores and put one third of the money in each.",
+    "If any of those three has a score below that of SHY (short-term Treasuries, i.e. cash), put its third in SHY instead.",
+    "Repeat next month."
+   ],
+   "why": [
+    "Momentum is one of the most widely documented patterns in markets: things that have risen over the past few months tend to keep rising for a while. One explanation is behavioural. Investors under-react to news at first and then pile in late, so trends persist. Another is that momentum is a reward for taking a risk of sudden reversals.",
+    "Rotating across very different assets means you can be in bonds or gold when shares are falling, and the cash rule takes you out entirely when everything is going down. That is why the worst fall was much smaller than for shares alone."
+   ],
+   "evidence": [
+    {
+     "text": "Ranking 5 asset classes on 12-month momentum and holding the top 3, monthly, returned about 14.5% a year with a Sharpe of 0.78 over 1973-2009, but with a 48% worst fall and before costs and taxes.",
+     "source": "Quantpedia, quoting Faber (2010)",
+     "url": "https://quantpedia.com/strategies/asset-class-momentum-rotational-system"
+    },
+    {
+     "text": "Faber estimated relative-strength rotation added roughly 3-6 percentage points a year and beat buy and hold in about 70% of years; adding a trend filter cut US sector drawdowns from about 70-80% to about 40-50%.",
+     "source": "Faber (2010)",
+     "url": "https://c.mql5.com/forextsd/forum/213/Relative%20Strength%20Strategies%20for%20Investing.pdf"
+    },
+    {
+     "text": "Value and momentum premia appear consistently across 8 different markets and asset classes.",
+     "source": "Asness, Moskowitz & Pedersen (2013)",
+     "url": "https://www.aqr.com/library/journal-articles/value-and-momentum-everywhere"
+    },
+    {
+     "text": "Buying past 3-12 month winners and selling losers produced significant positive returns in US stocks; part of the first-year gain faded over the next two years.",
+     "source": "Jegadeesh & Titman (1993)",
+     "url": "https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html"
+    },
+    {
+     "text": "Published patterns lose about 58% of their return after publication on average.",
+     "source": "McLean & Pontiff (2016), CFA Institute digest",
+     "url": "https://rpc.cfainstitute.org/research/cfa-digest/2016/06/does-academic-research-destroy-stock-return-predictability-digest-summary"
+    }
+   ],
+   "our_result": [
+    "Full period: 11.1% a year, Sharpe 0.71, worst fall 20%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. It was consistent: 11.4% (Sharpe 0.75) in 2008 to 2017, beating the S&P 500's 9.5%, and 10.8% (Sharpe 0.66) in 2017 to 2026, behind the S&P 500's 13.6% on raw return but close on risk-adjusted return.",
+    "DSR 68%, the highest of any strategy we tested. That still means roughly a one-in-three chance its edge over a zero-skill result is luck from trying around 330 strategies, and the eight-fund list includes Nasdaq and gold, both chosen knowing they did well in this period. Expect less in future: the research suggests haircutting backtest results by a quarter to a half."
+   ],
+   "risks": [
+    "Whipsaw: when leadership flips quickly (for example the V-shaped rebounds of 2020 and April 2025), a monthly rule sells late and buys back late.",
+    "Sudden crashes: a month-end signal cannot react to a fall that happens within a few days.",
+    "Overfitting: the fund list, lookbacks, top-3 and monthly timing were all choices, and a different set could have done noticeably worse (see the rotation ensemble).",
+    "Tax and costs: high turnover realises gains often, so outside an ISA or SIPP the tax drag can be large.",
+    "Behaviour: it can lag a booming stock market for years, as it did after 2017."
+   ],
+   "how_to_run": [
+    "Use UCITS equivalents tracking the same indices: S&P 500, Nasdaq-100, Russell 2000, MSCI EAFE (or a developed-markets ex-US index), MSCI Emerging Markets, US Treasury 20+ year, a physically backed gold ETC, and a US property (REIT) fund; for cash, a 1-3 year US Treasury UCITS ETF or a money-market fund.",
+    "Run the ranking after the close on the last trading day of the month and trade on the next day; set a calendar reminder.",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "Turnover is high (Faber reported 100-400% a year for this kind of rotation), so keep platform dealing charges low; each switch also pays the bid-offer spread (we assumed 0.1% per unit traded).",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Hands-on investors who will follow a monthly checklist without second-guessing it and want a smaller worst fall than shares alone."
+  },
+  "new_rotens": {
+   "tagline": "New idea: run 12 slightly different versions of the momentum rotation side by side and average them, so you are not relying on one lucky setting.",
+   "summary": "EdgeCheck's own variation on rot3. It made 9.3% a year over 2008 to 2026 with a 22% worst fall, a bit below rot3 itself. That gap is the point: rot3's exact settings were probably among the luckier ones, and the ensemble is a more honest estimate of what rotation delivers.",
+   "how": [
+    "Use the same eight funds as rot3: SPY, QQQ, IWM, EFA, EEM, TLT, GLD and VNQ, with SHY as cash.",
+    "At each month end, build 12 versions of the rotation: hold the top 2, top 3 or top 4 funds, each ranked by 3-month, 6-month, 12-month or the average 3/6/12-month return (3 x 4 = 12 versions).",
+    "In each version, any chosen fund whose score is below SHY's is replaced by SHY.",
+    "Give each version one twelfth of the money and add up the resulting weights to get one combined portfolio.",
+    "Repeat every month."
+   ],
+   "why": [
+    "Every rotation rule involves arbitrary choices: how far back to look and how many funds to hold. Research shows that results from the same basic idea can differ enormously just because of those choices, and that you cannot reliably tell in advance which setting will win.",
+    "Averaging many settings gives up the chance of having picked the best one in exchange for not having picked the worst. It also tends to make changes smaller and more gradual, because only some versions switch at any one time."
+   ],
+   "evidence": [
+    {
+     "text": "Of 1,226 variants of Antonacci's dual momentum strategy, the published one beat the others in only 61% of bootstrap samples; over 5 years the best and worst variants differed by 64 percentage points on average.",
+     "source": "ReSolve via Advisor Perspectives (2019)",
+     "url": "https://files.advisorperspectives.com/articles/2019/05/06/global-equity-momentum-a-craftsmans-perspective"
+    },
+    {
+     "text": "The same momentum model rebalanced on 21 different days returned 4.7%-5.5% a year with worst falls from 9.9% to 20.8%; an ensemble of 500+ specifications was top-quartile on Sharpe and bottom-quartile on drawdown.",
+     "source": "Newfound Research (2019)",
+     "url": "https://blog.thinknewfound.com/2019/07/ensemble-multi-asset-momentum/"
+    },
+    {
+     "text": "Across 1,023 trend strategies there was little evidence that the recent best setting keeps winning; four of five selection methods underperformed a naive ensemble.",
+     "source": "Newfound Research (2019)",
+     "url": "https://blog.thinknewfound.com/2019/12/timing-trend-model-specification-with-momentum/"
+    },
+    {
+     "text": "Relative-strength rotation across asset classes beat buy and hold in roughly 70% of years over 1973-2009.",
+     "source": "Faber (2010)",
+     "url": "https://c.mql5.com/forextsd/forum/213/Relative%20Strength%20Strategies%20for%20Investing.pdf"
+    }
+   ],
+   "our_result": [
+    "Full period: 9.3% a year, Sharpe 0.62, worst fall 22%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. 2008 to 2017: 9.5% (Sharpe 0.67), level with the S&P 500. 2017 to 2026: 9.1% (Sharpe 0.58), well behind the S&P 500's 13.6%.",
+    "DSR 54%. It sits about 2 percentage points a year below rot3, which suggests part of rot3's result came from its particular settings. We think the ensemble is the more realistic guide to what a rotation strategy might do from here: a much smaller worst fall than shares, at a lower return."
+   ],
+   "risks": [
+    "Lower return than the single best setting, by design.",
+    "All 12 versions share the same eight funds, so the hindsight in that list is not removed.",
+    "Whipsaw and sudden crashes affect it just as they affect rot3, if a little more gently.",
+    "More holdings and more small trades each month; small accounts may find platform charges eat into returns."
+   ],
+   "how_to_run": [
+    "Use the same UCITS equivalents as rot3: S&P 500, Nasdaq-100, Russell 2000, MSCI EAFE, MSCI Emerging Markets, US Treasury 20+ year, physical gold and US property funds, with a 1-3 year Treasury fund or money-market fund as cash.",
+    "A spreadsheet is the practical way to run it: one row per fund, one column per version, then sum the weights.",
+    "Ignore tiny weight changes (say under 2-3% of the portfolio) to cut trading costs; we did not test this tweak.",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Investors who like the rotation idea but want to avoid betting on one arbitrary setting, and are comfortable running a spreadsheet each month."
+  },
+  "new_rotlev": {
+   "tagline": "New idea: the top-3 momentum rotation, with the size of the bet adjusted each month to keep risk steady, borrowing up to 1.5x when markets are calm.",
+   "summary": "EdgeCheck designed this on 2008 to 2017 data only, then tested it once on 2017 to 2026. It made 12.0% a year over the full period with a 22% worst fall, and held up well in the unseen half (11.9%), but still trailed the S&P 500's 13.6% there, and it relies on borrowing at a rate most UK retail investors cannot get.",
+   "how": [
+    "At each month end, pick the three funds exactly as in rot3 (average 3/6/12-month return across SPY, QQQ, IWM, EFA, EEM, TLT, GLD and VNQ; any pick scoring below SHY goes to SHY).",
+    "Measure how volatile that three-fund mix has been recently, expressed as a yearly figure.",
+    "Set total exposure to 15% divided by that volatility. For example, if the mix has been running at 10% volatility, hold 1.5x; at 20%, hold 0.75x and keep the rest in SHY.",
+    "Never go above 1.5x. Any amount above 1x is borrowed; we charged the T-bill rate plus 0.5% a year on it.",
+    "Repeat every month."
+   ],
+   "why": [
+    "Volatility comes in clusters: calm months tend to follow calm months and stormy ones follow stormy ones. Scaling down when recent volatility is high and up when it is low keeps the strategy's risk roughly constant, and research on momentum found this sharply reduced its crashes.",
+    "Because rot3 already moves to cash when markets fall, it spends a lot of time in calm, trending markets, where modest borrowing can lift returns without raising the worst falls much."
+   ],
+   "evidence": [
+    {
+     "text": "Managing momentum's time-varying risk 'virtually eliminates crashes and nearly doubles the Sharpe ratio' of the momentum strategy.",
+     "source": "Barroso & Santa-Clara (2015)",
+     "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:116:y:2015:i:1:p:111-120"
+    },
+    {
+     "text": "For the US market over 1926-2015, volatility management with leverage capped at 1.5x still produced an annual alpha of 3.10%, against 4.86% with no cap.",
+     "source": "Moreira & Muir (2017)",
+     "url": "https://amoreira2.github.io/alan-moreira.github.io/VolPortfolios_published.pdf"
+    },
+    {
+     "text": "Across 103 strategies, real-time volatility-managed versions generally did not beat the unmanaged ones out of sample; momentum was a partial exception that weakened after adjusting for other factors.",
+     "source": "Cederburg et al. (2020), Alpha Architect summary",
+     "url": "https://alphaarchitect.com/does-portfolio-timing-based-on-volatility-signals-outperform-buy-and-hold/"
+    },
+    {
+     "text": "Interactive Brokers UK charges benchmark + 1.5% on GBP margin loans up to 80k (5.282% quoted), and benchmark + 1.5% on USD up to 100k.",
+     "source": "IBKR UK margin rates",
+     "url": "https://www.interactivebrokers.co.uk/en/trading/margin-rates.php"
+    },
+    {
+     "text": "A related study suggests ETF momentum efficacy weakened after about 2010.",
+     "source": "Quantpedia",
+     "url": "https://quantpedia.com/strategies/asset-class-momentum-rotational-system"
+    }
+   ],
+   "our_result": [
+    "Full period: 12.0% a year, Sharpe 0.70, worst fall 22%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. In the design half (2008 to 2017) it made 12.0% (Sharpe 0.73). In the holdout half (2017 to 2026), which it had never seen, it made 11.9% (Sharpe 0.67). Holding up out of sample is encouraging, but it still trailed the S&P 500's 13.6% in that half.",
+    "DSR 66%, the second highest on the site, though still well short of 95%. Compared with plain rot3, the leverage added under 1 percentage point a year for extra complexity and borrowing risk, and our T-bill + 0.5% borrowing cost is cheaper than typical retail margin."
+   ],
+   "risks": [
+    "Borrowing cost: at retail margin rates (about 1 percentage point a year more than we assumed on the borrowed part) much of the extra return could disappear.",
+    "Calm-before-the-storm: exposure is highest after quiet months, so a sudden crash from a calm start (like February 2020) hits at up to 1.5x before the monthly check can react.",
+    "Overfitting: the 15% target, the volatility window and the 1.5x cap are extra settings on top of rot3's, and one holdout test is a small sample.",
+    "Margin calls: if you borrow through a broker, a fast fall can force selling at the worst moment.",
+    "Tax and admin: frequent rebalancing plus borrowing is hard to do inside an ISA."
+   ],
+   "how_to_run": [
+    "Use the same UCITS equivalents as rot3 for the eight funds and a 1-3 year US Treasury UCITS ETF or money-market fund for cash.",
+    "Leverage is the hard part for UK investors. Margin borrowing is generally not available inside an ISA; in a general account expect something like benchmark + 1.5% on smaller balances, not T-bill + 0.5%. Without borrowing, simply cap exposure at 1x (which is close to rot3 with lower risk).",
+    "Do the calculation after the last close of the month and trade the next day.",
+    "Outside an ISA or SIPP, gains are taxable at 18% or 24% above £3,000 a year, and frequent switches realise them often.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Experienced investors who understand margin borrowing and its costs, and want rotation with a steadier level of risk."
+  },
+  "faber": {
+   "tagline": "At each month end, hold the S&P 500 if it is above its 10-month average price, otherwise move to cash.",
+   "summary": "A simplified, US-only version of Mebane Faber's well-known trend rule. It made 9.3% a year over 2008 to 2026 with a 28% worst fall, against 11.2% and 51% for the S&P 500. It looked brilliant in 2008 to 2017 (11.9% a year) but made only 6.9% in 2017 to 2026, when quick crashes and rebounds caught it out.",
+   "how": [
+    "On the last trading day of each month, compare SPY's closing price with its average closing price over the last 10 months (about 210 trading days).",
+    "If the price is above the average, hold SPY for the next month.",
+    "If it is below, sell and hold SHY (1 to 3 year US Treasuries, i.e. cash) for the next month.",
+    "Ignore everything that happens between month ends."
+   ],
+   "why": [
+    "Big bear markets usually unfold over many months. A slow moving average lets you stay invested through ordinary wobbles but steps aside once a long decline is clearly under way, avoiding the deepest part of crashes like 2008.",
+    "It works like an insurance policy. The premium is paid in whipsaws: selling after a drop and buying back after the rebound, which costs return when falls are short and sharp."
+   ],
+   "evidence": [
+    {
+     "text": "On the S&P 500 alone, 1901-2012, the 10-month rule returned 10.2% a year against 9.3%, with a worst fall of 50.3% against 83.5%. Much of the gain came from sidestepping 2008, and the 10-month window may itself be data-mined.",
+     "source": "CXO Advisory, summarising Faber (2013)",
+     "url": "https://www.cxoadvisory.com/technical-trading/long-term-outperformance-from-trends-defined-by-moving-averages"
+    },
+    {
+     "text": "After publication, Faber's five-asset version made 4.95% a year in 2009-2012 against 11.64% for buy and hold; the real-money Cambria ETF made 0.42% a year in the three years to December 2013.",
+     "source": "Canadian Couch Potato (2013)",
+     "url": "https://canadiancouchpotato.com/2013/12/30/the-failed-promise-of-market-timing/"
+    },
+    {
+     "text": "Over 1871-2009, moving-average rules of 10 months or less cut the worst fall from about 85% to about 15%, with under 0.4 round trips a year, before costs and taxes.",
+     "source": "AAII (Wong)",
+     "url": "https://www.aaii.com/journal/article/buy-and-hold-versus-market-timing"
+    },
+    {
+     "text": "Out-of-sample tests with realistic costs show the performance of moving-average and momentum timing is 'highly overstated'.",
+     "source": "Zakamulin (2014)",
+     "url": "https://ideas.repec.org/a/pal/assmgt/v15y2014i4d10.1057_jam.2014.25.html"
+    }
+   ],
+   "our_result": [
+    "Full period: 9.3% a year, Sharpe 0.64, worst fall 28%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. The two halves tell very different stories. 2008 to 2017: 11.9% (Sharpe 0.87), beating the S&P 500's 9.5% because it sidestepped most of 2008. 2017 to 2026: 6.9% (Sharpe 0.43), about half the S&P 500's 13.6%, because fast falls like 2018 and 2020 recovered before a month-end signal could get back in.",
+    "DSR 57%. The good full-period numbers lean heavily on one event, 2008. We keep it because it is simple and widely followed, but the daily 200-day rule did better in the recent half."
+   ],
+   "risks": [
+    "Whipsaw: in choppy or V-shaped markets (2018, 2020) it sells after the fall and buys back after the recovery.",
+    "Monthly lag: a crash that starts and ends between month ends is fully absorbed.",
+    "Dependence on rare events: most of its historical edge came from a few long bear markets; without one, it usually lags.",
+    "Tax: every exit realises gains; Newfound estimated about 1 percentage point a year of drag for trend strategies in taxable accounts."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF for the invested state and a 1-3 year US Treasury UCITS ETF or a money-market fund for the cash state.",
+    "Check on the last trading day of the month (many free charting sites show a 10-month moving average on monthly bars) and trade the next morning.",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "Expect a handful of switches a year at most; keep dealing charges low.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Investors who want a simple once-a-month rule to avoid the worst of long bear markets and accept lagging in fast recoveries."
+  },
+  "d200": {
+   "tagline": "Each day, hold the S&P 500 if it closed above its 200-day average price, otherwise hold cash.",
+   "summary": "The best-known trend rule, checked daily. It made 8.9% a year over 2008 to 2026 with a 24% worst fall, against 11.2% and 51% for the S&P 500. Unlike the monthly version it held up in both halves (8.3% and 9.3%), but it still made about 4 percentage points a year less than the S&P 500 in 2017 to 2026.",
+   "how": [
+    "After each day's close, compare SPY's closing price with its average closing price over the last 200 trading days.",
+    "If the price is above the average, hold SPY.",
+    "If it is below, hold SHY (1 to 3 year US Treasuries, i.e. cash).",
+    "Switch only when the signal changes, on the next trading day."
+   ],
+   "why": [
+    "Historically the S&P 500 has done much better on average while above its 200-day average than below it; falling markets tend to be more volatile and keep falling for a while. Stepping out during those spells avoids much of the damage in long bear markets.",
+    "Checking daily reacts faster than a monthly rule, but it also produces more false alarms when the market hovers around the average."
+   ],
+   "evidence": [
+    {
+     "text": "In every decade from the 1960s to the 2010s, the S&P 500's average daily return was 0.06-0.10% above its 200-day average and -0.07% to -0.20% below it, before costs.",
+     "source": "CFA Institute Enterprising Investor (2022)",
+     "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2022/technical-analysis-revisited-moving-averages-above-average-returns"
+    },
+    {
+     "text": "On a Dow ETF, 2002-2018, the 200-day rule made 271% against 302% for buy and hold, with a worst fall of 18% against 52%, in only 11 trades.",
+     "source": "White Coat Investor",
+     "url": "https://www.whitecoatinvestor.com/best-way-to-time-the-market/"
+    },
+    {
+     "text": "Trend rules cannot exploit shallow or fast falls; they help most in large, prolonged declines (30%+ over 6+ months).",
+     "source": "Newfound Research (2019)",
+     "url": "https://blog.thinknewfound.com/2019/04/the-speed-limit-of-trend/"
+    },
+    {
+     "text": "Over 155 years with proper out-of-sample tests, moving-average rules showed no statistically significant outperformance in the second half of the sample, but tended to outperform in bear markets.",
+     "source": "Zakamulin",
+     "url": "https://papers.ssrn.com/abstract=2677212"
+    },
+    {
+     "text": "In taxable accounts, trend equity strategies carried about 1 percentage point a year of extra tax drag.",
+     "source": "Newfound Research (2019)",
+     "url": "https://blog.thinknewfound.com/2019/04/taxes-and-trend-equity/"
+    }
+   ],
+   "our_result": [
+    "Full period: 8.9% a year, Sharpe 0.64, worst fall 24%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. 2008 to 2017: 8.3% (Sharpe 0.64). 2017 to 2026: 9.3% (Sharpe 0.63), still well behind the S&P 500's 13.6%. It roughly halved the worst fall at the cost of about 2.7 percentage points a year over the full period.",
+    "DSR 57%, slightly above buy and hold's 45% but not conclusive. Its value is insurance against a long bear market, not extra return."
+   ],
+   "risks": [
+    "Whipsaw: when the price hovers around the average it can switch in and out several times, paying costs and selling low each time.",
+    "Fast crashes: in a sharp fall like March 2020 it exits near the bottom and re-enters late.",
+    "Long lag in bull markets after false exits; in 2017 to 2026 it trailed by over 4 percentage points a year.",
+    "Tax: each exit can realise a gain outside an ISA or SIPP.",
+    "Behaviour: the hardest part is acting on every signal, including the ones that turn out wrong."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF and, for the cash state, a 1-3 year US Treasury UCITS ETF or a money-market fund.",
+    "You can check the signal on the S&P 500 index itself with any free charting site; act on the next trading day.",
+    "Some people add a small buffer (for example 1-2% above or below the average) to reduce whipsaws; we did not test that.",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Investors who want a clear, daily-checked rule to cap their worst fall and can accept lower returns in strong markets."
+  },
+  "new_trendens": {
+   "tagline": "New idea: instead of being all in or all out, hold a share of the S&P 500 equal to how many of 12 different trend lookbacks are positive.",
+   "summary": "EdgeCheck's blend of twelve simple trend signals from 1 to 12 months. It made 8.6% a year over 2008 to 2026 with a worst fall of 20%, against 11.2% and 51% for the S&P 500. It moves in and out in steps, which smooths the ride, but it lagged clearly in 2017 to 2026 (8.0% against 13.6%).",
+   "how": [
+    "At each month end, for each lookback from 1 month to 12 months, check whether SPY's total return over that period beat SHY's (cash).",
+    "Count how many of the 12 lookbacks SPY won.",
+    "Hold that fraction in SPY and the rest in SHY. For example, 9 out of 12 means 75% in SPY and 25% in SHY.",
+    "Repeat every month."
+   ],
+   "why": [
+    "No single trend lookback is reliably best, and the one that worked recently is not a good guide to the next. Combining many lookbacks avoids betting on one arbitrary choice and produces smaller, gradual position changes instead of all-or-nothing switches.",
+    "When a decline starts, the short lookbacks turn negative first, so the strategy starts trimming early; it only goes fully to cash if even the 12-month trend is down."
+   ],
+   "evidence": [
+    {
+     "text": "Across 1,023 trend strategies (20-360 day lookbacks) there was little evidence that the recent winner keeps winning; a naive diversified ensemble beat four of five selection methods.",
+     "source": "Newfound Research (2019)",
+     "url": "https://blog.thinknewfound.com/2019/12/timing-trend-model-specification-with-momentum/"
+    },
+    {
+     "text": "A blend of 1, 3 and 12-month lookbacks across 67 markets, 1880-2016, was profitable in every decade and did well in 8 of the 10 worst 60/40 drawdowns, though post-2008 trend returns were much weaker.",
+     "source": "Hurst, Ooi & Pedersen via Alpha Architect",
+     "url": "https://alphaarchitect.com/2018/02/time-series-momentum-aka-trend-following-the-historical-evidence/"
+    },
+    {
+     "text": "The same momentum model rebalanced on 21 different days returned 4.7%-5.5% a year; an ensemble of 500+ specifications was top-quartile on Sharpe and bottom-quartile on drawdown.",
+     "source": "Newfound Research (2019)",
+     "url": "https://blog.thinknewfound.com/2019/07/ensemble-multi-asset-momentum/"
+    },
+    {
+     "text": "US trend equity from 1948 to 2019 had a worst fall of 24.4% against 50.8% for equities, and a Sharpe of 0.62 against 0.49.",
+     "source": "Newfound Research (2019)",
+     "url": "https://blog.thinknewfound.com/2019/10/macro-timing-with-trend-following/"
+    }
+   ],
+   "our_result": [
+    "Full period: 8.6% a year, Sharpe 0.63, worst fall 20%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. 2008 to 2017: 9.0% (Sharpe 0.72), just behind the S&P 500's 9.5% on return but well ahead on risk-adjusted terms (0.72 against 0.47). 2017 to 2026: 8.0% (Sharpe 0.54), a large shortfall against 13.6%, because partial exits during brief dips cost return in a strong market.",
+    "DSR 55%, modestly above buy and hold. It has a smaller worst fall than the single 200-day rule (20% against 24%) at a similar return, which is what an ensemble is supposed to deliver."
+   ],
+   "risks": [
+    "Persistent lag in strong bull markets with occasional sharp dips, as in 2017 to 2026.",
+    "Slow to get fully back in after a V-shaped rebound, because the long lookbacks stay negative for months.",
+    "Monthly checks mean sudden crashes are not avoided.",
+    "More small trades than an all-or-nothing rule; outside an ISA each sale can realise a gain."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF and a 1-3 year US Treasury UCITS ETF or a money-market fund.",
+    "A spreadsheet with month-end prices makes the 12 comparisons quick; trade on the first trading day of the new month.",
+    "Round to the nearest twelfth and skip tiny changes to save on dealing costs.",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Investors who like trend following but dislike all-or-nothing switches and want a smoother path at the cost of some return."
+  },
+  "new_trendvol": {
+   "tagline": "New idea: hold the S&P 500 only when it is above its 200-day average, and even then hold less of it when markets are jumpy.",
+   "summary": "EdgeCheck's combination of the 200-day trend rule with volatility targeting. It made 8.5% a year over 2008 to 2026 with a worst fall of 22%, against 11.2% and 51% for the S&P 500, and was steady across both halves (8.4% and 8.5%), but well behind the S&P 500's 13.6% in 2017 to 2026.",
+   "how": [
+    "Each day, check whether SPY closed above its 200-day average. If not, hold 100% SHY (cash).",
+    "If it is above, measure SPY's recent volatility (how much it has been moving day to day), expressed as a yearly figure.",
+    "Hold SPY equal to 15% divided by that volatility, capped at 100%. For example, at 20% volatility hold 75% SPY and 25% SHY; at 12% volatility hold 100% SPY.",
+    "Rebalance when the target changes."
+   ],
+   "why": [
+    "Two separate defences. The trend filter steps aside in long bear markets. The volatility rule trims exposure during turbulent spells, which often come before or during sharp drops, because volatility tends to cluster and to rise when prices fall.",
+    "Research finds volatility scaling raises risk-adjusted returns a little for shares and reduces extreme losses, but it does not raise raw returns."
+   ],
+   "evidence": [
+    {
+     "text": "For US equities, 1927-2017, volatility scaling lifted the Sharpe ratio from 0.40 to 0.48-0.51 and reduced extreme returns and maximum drawdowns; the benefit was negligible for bonds, currencies and commodities.",
+     "source": "Harvey et al., Man Group (2018)",
+     "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf"
+    },
+    {
+     "text": "US trend equity from 1948 to 2019 cut the worst fall to 24.4% from 50.8%, with Sharpe 0.62 against 0.49; it beat buy and hold in contractions but lagged in slowdowns.",
+     "source": "Newfound Research (2019)",
+     "url": "https://blog.thinknewfound.com/2019/10/macro-timing-with-trend-following/"
+    },
+    {
+     "text": "Once look-ahead bias is removed, volatility timing of the stock market beat the market mainly during the financial crisis.",
+     "source": "Liu, Tang & Zhou (2019)",
+     "url": "https://profiles.wustl.edu/en/publications/volatility-managed-portfolio-does-it-really-work/"
+    },
+    {
+     "text": "Adjusting exposure only at extreme high or low volatility raised Sharpe ratios and cut drawdowns, while conventional volatility targeting did not reliably help in global equity markets.",
+     "source": "Bongaerts, Kang & van Dijk (2020)",
+     "url": "https://ideas.repec.org/a/taf/ufajxx/v76y2020i4p54-71.html"
+    }
+   ],
+   "our_result": [
+    "Full period: 8.5% a year, Sharpe 0.66, worst fall 22%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. 2008 to 2017: 8.4% (Sharpe 0.69). 2017 to 2026: 8.5% (Sharpe 0.62), about 5 percentage points a year behind the S&P 500.",
+    "DSR 60%, one of the better scores but not conclusive. It was the most consistent of the trend rules across the two halves. Note that our test starts in 2008, the kind of crisis where volatility timing has historically looked best."
+   ],
+   "risks": [
+    "Often less than fully invested even in bull markets, because SPY's volatility is frequently near or above 15%.",
+    "Fast crashes from a calm start: it enters fully invested and only cuts after volatility has already jumped.",
+    "Slow to rebuild after a shock, so it lags V-shaped recoveries.",
+    "Frequent small adjustments; costs and tax add up outside an ISA or SIPP."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF and a 1-3 year US Treasury UCITS ETF or a money-market fund.",
+    "Daily rebalancing is impractical by hand; checking weekly and only trading when the target moves by more than about 10 percentage points is a reasonable compromise, though we did not test it.",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "Keep dealing costs low; we assumed 0.1% per unit traded.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Cautious investors who want shares but with two automatic brakes, and are happy to accept clearly lower returns in good years."
+  },
+  "voltgt": {
+   "tagline": "Hold less of the S&P 500 when markets are jumpy and more when they are calm, never more than 100%.",
+   "summary": "A volatility-targeting rule on the S&P 500 with no borrowing. It made 9.1% a year over 2008 to 2026 with a worst fall of 21%, against 11.2% and 51% for the S&P 500, and did better in the second half (10.2%) than the first, but still trailed the S&P 500's 13.6% in 2017 to 2026.",
+   "how": [
+    "Each day, work out SPY's volatility over the last 21 trading days (about one month), expressed as a yearly figure.",
+    "Hold SPY equal to 12% divided by that volatility, capped at 100%. For example, at 24% volatility hold 50% SPY; at 10% volatility hold 100%.",
+    "Keep the rest in SHY (1 to 3 year US Treasuries, i.e. cash).",
+    "Rebalance as the target changes."
+   ],
+   "why": [
+    "Market turbulence comes in clusters: a volatile week tends to be followed by another. Stock market volatility also tends to rise as prices fall. So cutting exposure after a jump in volatility often means holding less during the worst stretches.",
+    "Because volatility and future returns are not tightly linked, taking less risk in stormy periods reduces losses more than it reduces gains, which improves return per unit of risk. With a 100% cap it can only ever reduce risk, so it should not be expected to beat the market on raw return."
+   ],
+   "evidence": [
+    {
+     "text": "For the US market, 1926-2015, volatility management raised the Sharpe ratio from 0.42 to 0.51; with no leverage allowed (as here) the annual alpha fell from 4.86% to 2.12%.",
+     "source": "Moreira & Muir (2017)",
+     "url": "https://amoreira2.github.io/alan-moreira.github.io/VolPortfolios_published.pdf"
+    },
+    {
+     "text": "Volatility scaling raises Sharpe ratios for equities and reduces the chance of extreme returns and maximum drawdowns.",
+     "source": "Harvey et al., Man Group (2018)",
+     "url": "https://www.man.com/insights/the-impact-of-volatility-targeting"
+    },
+    {
+     "text": "In real time, volatility-managed versions of 103 strategies generally did not beat the unmanaged originals.",
+     "source": "Cederburg et al. (2020), Alpha Architect summary",
+     "url": "https://alphaarchitect.com/does-portfolio-timing-based-on-volatility-signals-outperform-buy-and-hold/"
+    },
+    {
+     "text": "In March 2020 volatility was below target until mid-month, then surged; a modelled 8%-volatility-target portfolio had to sell assets worth nearly 225% of its capital.",
+     "source": "ECB Financial Stability Review (2020)",
+     "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2020/html/ecb.fsrbox202005_02~f6616db9be.en.html"
+    }
+   ],
+   "our_result": [
+    "Full period: 9.1% a year, Sharpe 0.66, worst fall 21%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. 2008 to 2017: 7.9% (Sharpe 0.59). 2017 to 2026: 10.2% (Sharpe 0.73), better risk-adjusted than the S&P 500's 0.68 but 3.4 percentage points a year behind on return.",
+    "DSR 61%, among the higher scores, but not conclusive. It is the only kept strategy whose Sharpe beat the S&P 500 in the recent half, which fits the research: a modest risk-adjusted improvement, not extra return."
+   ],
+   "risks": [
+    "Sudden crashes from calm markets: it is fully invested going in and only cuts after the damage starts (February 2018, February to March 2020).",
+    "Slow re-entry after spikes means missing part of sharp rebounds.",
+    "Out-of-sample evidence for volatility timing is mixed, and our test window starts with 2008, which flatters it.",
+    "Frequent rebalancing adds costs and, outside an ISA or SIPP, taxable sales."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF and a 1-3 year US Treasury UCITS ETF or a money-market fund.",
+    "Recalculate weekly rather than daily and trade only when the target moves by a meaningful amount (say 10 percentage points) to keep costs down; we did not test this.",
+    "A spreadsheet with daily closing prices can compute 21-day volatility (standard deviation of daily returns multiplied by about 15.9).",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Investors who want to stay mostly in shares but automatically dial down risk in turbulent markets, and are willing to check it weekly."
+  },
+  "new_voltlev": {
+   "tagline": "New idea: when the S&P 500 is in an uptrend, size your holding to a 25% volatility target, borrowing up to 1.5x in calm markets; otherwise hold cash.",
+   "summary": "EdgeCheck designed this on 2008 to 2017 data, then tested it once on 2017 to 2026. It made 11.8% a year over the full period, slightly ahead of the S&P 500's 11.2%, with a 32% worst fall instead of 51%. In the unseen half it made 11.4%, still below the S&P 500's 13.6%, and it depends on cheap borrowing.",
+   "how": [
+    "Each day, check whether SPY closed above its 200-day average. If not, hold 100% SHY (cash).",
+    "If it is above, measure SPY's volatility over the last 20 trading days, expressed as a yearly figure.",
+    "Hold SPY equal to 25% divided by that volatility, capped at 1.5x. For example, at 20% volatility hold 1.25x; at 12% or below hold the maximum 1.5x.",
+    "Any amount above 1x is borrowed; we charged the T-bill rate plus 0.5% a year on it. Any amount below 1x sits in SHY."
+   ],
+   "why": [
+    "Uptrends and calm markets tend to go together, and choppy, volatile markets are where leverage does most harm. So borrowing only when the trend is up and volatility is low aims to use leverage when it has historically paid, and to drop it when it has not.",
+    "The trend filter steps aside in long bear markets, and the volatility rule cuts exposure in turbulent spells, which together keep the worst falls well below the market's despite the borrowing."
+   ],
+   "evidence": [
+    {
+     "text": "Holding 2x the S&P 500 only above its 200-day average (T-bills otherwise) raised the Sharpe ratio from 0.30 to 0.51 over 1928-2015, assuming just 1% a year leverage cost and ignoring switching costs.",
+     "source": "Gayed & Bilello (2016), CXO Advisory",
+     "url": "https://www.cxoadvisory.com/volatility-effects/leveraging-the-u-s-stock-market-based-on-sma-rules/"
+    },
+    {
+     "text": "Unconstrained volatility management needed leverage of 2.6x at the 90th percentile and 6.4x at the 99th; capping leverage at 1.5x cut the US market alpha from 4.86% to 3.10% a year.",
+     "source": "Moreira & Muir (2017)",
+     "url": "https://amoreira2.github.io/alan-moreira.github.io/VolPortfolios_published.pdf"
+    },
+    {
+     "text": "Volatility targets allow more leverage in calm markets and force selling when volatility spikes, as in March 2020.",
+     "source": "ECB Financial Stability Review (2020)",
+     "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2020/html/ecb.fsrbox202005_02~f6616db9be.en.html"
+    },
+    {
+     "text": "Interactive Brokers UK charges benchmark + 1.5% on smaller margin loans (5.282% quoted for GBP up to 80k).",
+     "source": "IBKR UK margin rates",
+     "url": "https://www.interactivebrokers.co.uk/en/trading/margin-rates.php"
+    },
+    {
+     "text": "82% of 531,007 complex ETP trades on UK platforms were held longer than the recommended 1 day; 3 of the 10 most-traded LSE ETPs in December 2025 were 3x leveraged.",
+     "source": "FCA (2026)",
+     "url": "https://www.fca.org.uk/publications/good-and-poor-practice/complex-exchange-traded-products"
+    }
+   ],
+   "our_result": [
+    "Full period: 11.8% a year, Sharpe 0.65, worst fall 32%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. Design half (2008 to 2017): 12.0% (Sharpe 0.69). Holdout half (2017 to 2026): 11.4% (Sharpe 0.60), behind the S&P 500's 13.6% and 0.68. So in the test it had never seen, it did not beat simply holding the market on either measure, though it did have a smaller worst fall.",
+    "DSR 58%. The design-then-holdout process makes this more trustworthy than a rule tuned on all the data, but one holdout is a small sample, and with retail borrowing costs the full-period edge over buy and hold would probably vanish."
+   ],
+   "risks": [
+    "Calm-before-the-storm: exposure is at its 1.5x peak after quiet periods, so a sudden crash like February to March 2020 hits at maximum size before the volatility estimate catches up.",
+    "Borrowing cost: our T-bill + 0.5% is cheaper than typical retail margin; at higher rates the extra return shrinks or disappears, especially when interest rates are high.",
+    "Leveraged ETPs are not a straight substitute: daily-reset products lose value in choppy markets, and the FCA has flagged that most holders keep them far longer than intended.",
+    "Margin calls and forced selling in a fast fall.",
+    "Overfitting: the 25% target, 20-day window and 1.5x cap were tuned on 2008 to 2017."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF and a 1-3 year US Treasury UCITS ETF or money-market fund. Without borrowing, cap exposure at 1x; that gives a strategy close to new_trendvol.",
+    "If you do borrow, it has to be in a general investment account (margin is generally not available inside an ISA). Budget for roughly benchmark + 1.5% on smaller balances, about 1 percentage point a year more than we assumed on the borrowed part.",
+    "Check daily or at least several times a week; trade only when the target changes meaningfully.",
+    "Gains in a general account are taxable at 18% or 24% above £3,000 a year.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Experienced investors comfortable with borrowing and frequent monitoring who want market-like returns with a smaller worst fall."
+  },
+  "low10": {
+   "tagline": "Buy the S&P 500 when it hits a new 10-day low during an uptrend, then sell 10 days later.",
+   "summary": "A short-term dip-buying rule that is only in the market some of the time. It made 7.6% a year over 2008 to 2026 with a worst fall of just 17%, against 11.2% and 51% for the S&P 500. It did better in 2008 to 2017 (8.3%) than in 2017 to 2026 (6.8%), when it made about half what the S&P 500 did.",
+   "how": [
+    "After each close, check two things: is SPY above its 200-day average, and is today's close the lowest close of the last 10 trading days?",
+    "If both are true and you are not already holding, buy SPY.",
+    "Hold for 10 trading days, then sell.",
+    "When not holding, keep the money in SHY (cash)."
+   ],
+   "why": [
+    "Over short horizons, index prices often overshoot and snap back: a few days of selling inside a healthy uptrend has frequently been followed by a rebound. The 200-day filter tries to restrict buying to bull markets, where dips are more likely to be bought.",
+    "It is the opposite bet to trend following. Trend rules sell weakness; this buys it. When a dip turns into a real sell-off, it loses."
+   ],
+   "evidence": [
+    {
+     "text": "A Connors SPY rule (buy short-term oversold dips above the 200-day average) won 88.2% of 85 trades in 1993-2008 and 96.8% of 62 trades in 2009-2017; Connors warns 'oversold can and often does become even more oversold'.",
+     "source": "Connors Research",
+     "url": "https://tradingmarkets.com/?p=1593757"
+    },
+    {
+     "text": "An independent RSI(2) dip test on the S&P 500, Oct 2016-Oct 2026, made 1.7% a year against 13.5% for buy and hold, with losing years in 2018-2020; average losses (2.10%) were bigger than average wins (1.22%).",
+     "source": "Backtrex",
+     "url": "https://backtrex.com/en/backtests/connors-rsi-2-sp-500"
+    },
+    {
+     "text": "On 1897-2011 Dow data, 'even in-sample, low transaction costs fully erase' the apparent performance of technical rules, and investors could not pick the future best rules in advance.",
+     "source": "Bajgrowicz & Scaillet (2012)",
+     "url": "https://ideas.repec.org:443/a/eee/jfinec/v106y2012i3p473-491.html"
+    }
+   ],
+   "our_result": [
+    "Full period: 7.6% a year, Sharpe 0.64, worst fall 17%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. 2008 to 2017: 8.3% (Sharpe 0.78), close to the S&P 500's 9.5% while often in cash. 2017 to 2026: 6.8% (Sharpe 0.52), about half the S&P 500's return and below it on risk-adjusted terms too.",
+    "DSR 58%. The fading in the second half matches independent tests showing short-term dip edges have been thin and uneven since about 2016. We keep it as a low-drawdown option and as a contrast to trend following, not as a way to beat the market."
+   ],
+   "risks": [
+    "Dips that keep falling: losses come when a pullback inside an uptrend turns into a deeper sell-off, as in 2018 and early 2020.",
+    "Fading edge: the second-half drop is consistent with the pattern becoming weaker or more crowded.",
+    "Often out of the market, so it misses much of a strong bull run.",
+    "Many short trades: costs, spreads and (outside an ISA or SIPP) frequent taxable gains."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF and a 1-3 year US Treasury UCITS ETF or money-market fund for the idle money.",
+    "It needs checking after every close; a price alert on a charting site helps.",
+    "Count 10 trading days, not calendar days, before selling.",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Active investors who will check the market daily and value a small worst fall far more than keeping up with the index."
+  },
+  "new_coredip": {
+   "tagline": "New idea: hold half your money in the S&P 500 during uptrends, and top up to fully invested during short-term dips.",
+   "summary": "EdgeCheck's blend of a trend rule and a dip-buying rule. It made 6.8% a year over 2008 to 2026 with a worst fall of only 15%, against 11.2% and 51% for the S&P 500. It was steady in both halves (6.3% and 7.2%) and has one of the best risk-adjusted scores, but in 2017 to 2026 it made about half what the S&P 500 did.",
+   "how": [
+    "Each day, check whether SPY closed above its 200-day average. If not, hold no SPY: the money sits in SHY (short-term Treasuries, effectively cash).",
+    "If it is above, hold 50% SPY and 50% SHY as the core.",
+    "If SPY is above its 200-day average and its 2-day RSI closes below 10 (a sharp two-day drop), move the other 50% into SPY too, so you are 100% invested.",
+    "Stay 100% invested until SPY closes above its 5-day average, then drop back to the 50% core."
+   ],
+   "why": [
+    "The trend half avoids long bear markets. The dip half adds exposure only when a short pullback happens inside an uptrend, which in the post-2009 era has often been followed by a rebound.",
+    "Because it is only half invested most of the time and never borrows, its worst falls are small. The cost is a much lower return in steadily rising markets."
+   ],
+   "evidence": [
+    {
+     "text": "Even with perfect foresight of market bottoms, saving up to buy dips lost to investing monthly more than 70% of the time; missing the bottom by 2 months made it lose 97% of the time.",
+     "source": "Of Dollars and Data (Maggiulli)",
+     "url": "https://ofdollarsanddata.com/even-god-couldnt-beat-dollar-cost-averaging/"
+    },
+    {
+     "text": "Waiting for a 10-20% fall before investing beat regular monthly investing only about 1 time in 4, with median outcomes about 5% worse.",
+     "source": "Of Dollars and Data (Maggiulli)",
+     "url": "https://ofdollarsanddata.com/why-buying-the-dip-is-a-terrible-investment-strategy/"
+    },
+    {
+     "text": "Lump-sum investing beat 3-month cost averaging about 68% of the time globally and 68.1% in the UK.",
+     "source": "Vanguard (2023)",
+     "url": "https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf"
+    },
+    {
+     "text": "An RSI(2) dip rule on the S&P 500 made 1.7% a year over Oct 2016-Oct 2026 against 13.5% for buy and hold, with losing years in 2018-2020.",
+     "source": "Backtrex",
+     "url": "https://backtrex.com/en/backtests/connors-rsi-2-sp-500"
+    }
+   ],
+   "our_result": [
+    "Full period: 6.8% a year, Sharpe 0.67, worst fall 15%, against 11.2%, Sharpe 0.55 and a 51% fall for the S&P 500. 2008 to 2017: 6.3% (Sharpe 0.68). 2017 to 2026: 7.2% (Sharpe 0.66), roughly half the S&P 500's 13.6% with a slightly lower Sharpe.",
+    "DSR 62%, one of the higher scores, mostly because the ride is so smooth. Bear in mind that short-term dips mostly bounced in this period; in a long, grinding bear market the dip half could keep buying into further falls."
+   ],
+   "risks": [
+    "Big return gap in bull markets: it is only half invested most of the time.",
+    "Regime change: dip-buying worked in an era of quick rebounds; prolonged sell-offs inside an uptrend would hurt.",
+    "Mixed signals: the trend part and the dip part pull in opposite directions in a sell-off, which can be confusing to follow.",
+    "Frequent trades into and out of the dip top-up; costs and tax add up outside an ISA or SIPP."
+   ],
+   "how_to_run": [
+    "Use an S&P 500 UCITS ETF and a 1-3 year US Treasury UCITS ETF or a money-market fund.",
+    "The 2-day RSI is available on most free charting sites; check it after each close while the market is above its 200-day average.",
+    "Since half the money is often idle, a money-market fund or short-dated Treasury fund matters: it earns interest while waiting.",
+    "Hold it inside a Stocks and Shares ISA or a SIPP if you can. Outside those wrappers every switch can realise a taxable gain: UK capital gains tax is 18% (basic rate) or 24% (higher rate) above a £3,000 annual exempt amount.",
+    "This is a description of how the rules could be followed, not personal advice. Check fund costs and suitability with your platform or an adviser."
+   ],
+   "who_for": "Very cautious investors who want some stock market exposure with small falls, and accept roughly half the market's return in good years."
+  }
+ },
+ "graveyard": {
+  "allw": {
+   "reason": "All-weather made 5.9% a year with a Sharpe of 0.58 (worst fall 24%), and its Sharpe slipped from 0.68 in 2008-17 to 0.48 in 2017-26 as its 55% in long and medium bonds was hit in 2022. The Permanent Portfolio did the same job better (Sharpe 0.67, worst fall 19%).",
+   "evidence": {
+    "text": "Stocks and bonds fall together when inflation news dominates, as in 2022.",
+    "source": "AQR (2022/2023)",
+    "url": "https://www.aqr.com/insights/research/journal-article/a-changing-stock-bond-correlation?aqrPDF=1"
+   }
+  },
+  "gtaa5": {
+   "reason": "Faber's five-asset trend portfolio made only 4.5% a year (Sharpe 0.40, DSR 19%). Its worst fall was a tiny 13%, but holding commodities and property while often in cash left too little return.",
+   "evidence": {
+    "text": "After publication, Faber's five-asset version made 4.95% a year in 2009-2012 against 11.64% for buy and hold.",
+    "source": "Canadian Couch Potato (2013)",
+    "url": "https://canadiancouchpotato.com/2013/12/30/the-failed-promise-of-market-timing/"
+   }
+  },
+  "gem": {
+   "reason": "Dual momentum made 6.3% a year with a Sharpe of 0.37 and a 37% worst fall (DSR 16%), and weakened further in 2017-26 (5.5%, Sharpe 0.29). Its all-in, single-fund switches were whipsawed.",
+   "evidence": {
+    "text": "Of 1,226 variants of GEM, the published one beat the others in only 61% of bootstrap samples; specification choice alone caused 64-point gaps in 5-year returns.",
+    "source": "ReSolve via Advisor Perspectives (2019)",
+    "url": "https://files.advisorperspectives.com/articles/2019/05/06/global-equity-momentum-a-craftsmans-perspective"
+   }
+  },
+  "vaa": {
+   "reason": "Vigilant asset allocation made 7.3% a year (Sharpe 0.49, DSR 33%) and fell from 9.4% in 2008-17 to 5.3% in 2017-26, with a Sharpe of just 0.36. Its hair-trigger move to bonds fired too often.",
+   "evidence": {
+    "text": "VAA and DAA's breadth thresholds and top-N settings are chosen by backtest.",
+    "source": "CXO Advisory",
+    "url": "https://www.cxoadvisory.com/strategic-allocation/multi-class-momentum-portfolio-with-canary-crash-protection/"
+   }
+  },
+  "daa": {
+   "reason": "Defensive asset allocation was respectable (7.5% a year, Sharpe 0.59, worst fall 20%, DSR 49%) but simply worse than the top-3 rotation on every measure, with more moving parts.",
+   "evidence": {
+    "text": "DAA's parameters were optimised on 1971-1993 and tested out of sample on 1994-2018; it beat VAA on return in 3 of 4 universes but with higher drawdowns.",
+    "source": "CXO Advisory",
+    "url": "https://www.cxoadvisory.com/strategic-allocation/multi-class-momentum-portfolio-with-canary-crash-protection/"
+   }
+  },
+  "paa": {
+   "reason": "Protective asset allocation had a small 14% worst fall but made only 6.5% a year (Sharpe 0.59, DSR 49%), and its results swung from a Sharpe of 0.45 in 2008-17 to 0.74 in 2017-26, too inconsistent to trust.",
+   "evidence": null
+  },
+  "sector": {
+   "reason": "Sector rotation looked good in 2008-17 (10.4%, Sharpe 0.72) but collapsed in 2017-26 (4.0%, Sharpe 0.22). Full period 7.1% a year, Sharpe 0.46, DSR 28%: a classic case of a rule that stopped working.",
+   "evidence": {
+    "text": "Faber tested sector rotation on US data from 1928-2009; a 10-month trend filter cut drawdowns from about 70-80% to about 40-50%.",
+    "source": "Faber (2010)",
+    "url": "https://c.mql5.com/forextsd/forum/213/Relative%20Strength%20Strategies%20for%20Investing.pdf"
+   }
+  },
+  "invvol": {
+   "reason": "Inverse-volatility risk parity made 6.1% a year (Sharpe 0.49, worst fall 24%, DSR 32%). Weighting by low volatility pushed it into bonds and commodities, and it barely made 4.1% a year in 2008-17.",
+   "evidence": {
+    "text": "Volatility scaling helps equities and credit but has a negligible effect for bonds, currencies and commodities.",
+    "source": "Harvey et al., Man Group (2018)",
+    "url": "https://www.man.com/insights/the-impact-of-volatility-targeting"
+   }
+  },
+  "new_trendhedge": {
+   "reason": "Our trend rule with a bond or gold fallback made 8.5% a year with a Sharpe of only 0.50 and a 28% worst fall (DSR 35%). Picking between long bonds and gold after the market turned down added risk without adding return; plain 200-day trend did better.",
+   "evidence": {
+    "text": "The stock-bond correlation turned positive in 2022, the first time in over 20 years.",
+    "source": "PGIM (2022)",
+    "url": "https://www.pgim.com:443/research/negative-correlation-dead-long-live-6040-portfolio"
+   }
+  },
+  "new_vix": {
+   "reason": "Exiting on VIX curve inversion made 9.3% a year with the same Sharpe as buy and hold (0.57) and still suffered a 32% worst fall (DSR 45%). By the time the fear gauge inverted, much of the damage was usually done.",
+   "evidence": {
+    "text": "In February 2018 forced reversals in low-volatility products amplified the VIX surge.",
+    "source": "IMF (2018)",
+    "url": "https://www.imf.org/en/blogs/articles/2018/05/03/volatility-strikes-back/index.md"
+   }
+  },
+  "new_qqqens": {
+   "reason": "The Nasdaq trend ensemble made 11.6% a year (Sharpe 0.65, DSR 59%) and even beat the S&P 500 in 2017-26 (13.9% against 13.6%), but it had a 27% worst fall and its result rests on choosing the Nasdaq-100, the best-performing big index of the period, with hindsight. We dropped it so as not to reward that choice.",
+   "evidence": {
+    "text": "Published patterns lose about 58% of their return after publication on average, a warning against trusting attractive backtests.",
+    "source": "McLean & Pontiff (2016), CFA Institute digest",
+    "url": "https://rpc.cfainstitute.org/research/cfa-digest/2016/06/does-academic-research-destroy-stock-return-predictability-digest-summary"
+   }
+  },
+  "golden": {
+   "reason": "The golden cross made 9.1% a year with the same Sharpe as buy and hold (0.57) and a 34% worst fall (DSR 45%). It reacts too slowly to avoid crashes and was beaten by the simple 200-day rule.",
+   "evidence": {
+    "text": "Over 155 years with out-of-sample tests, moving-average rules showed no statistically significant outperformance in the second half of the sample.",
+    "source": "Zakamulin",
+    "url": "https://papers.ssrn.com/abstract=2677212"
+   }
+  },
+  "macd": {
+   "reason": "MACD crossovers made 5.0% a year (Sharpe 0.35, DSR 14%), with just 3.0% a year in 2008-17. Too many false signals.",
+   "evidence": {
+    "text": "Even in-sample, low transaction costs fully erase the apparent performance of technical trading rules on 1897-2011 Dow data.",
+    "source": "Bajgrowicz & Scaillet (2012)",
+    "url": "https://ideas.repec.org:443/a/eee/jfinec/v106y2012i3p473-491.html"
+   }
+  },
+  "supertrend": {
+   "reason": "Supertrend made 6.5% a year (Sharpe 0.49, DSR 32%) and weakened to 5.8% in 2017-26. It offers nothing the simpler 200-day rule does not do better.",
+   "evidence": {
+    "text": "Most technical-analysis studies suffer from data snooping and ex post rule selection; profits appeared 'at least until the early 1990s'.",
+    "source": "Park & Irwin (2007)",
+    "url": "https://ideas.repec.org/a/bla/jecsur/v21y2007i4p786-826.html"
+   }
+  },
+  "donchian": {
+   "reason": "The Donchian breakout had a low 16% worst fall but made only 7.0% a year (Sharpe 0.59, DSR 49%), below the 200-day rule's return with no better risk-adjusted result.",
+   "evidence": {
+    "text": "Sullivan, Timmermann and White tested thousands of technical rules on about 100 years of Dow data with a correction for data snooping.",
+    "source": "Sullivan, Timmermann & White (1999)",
+    "url": "https://researchonline.lse.ac.uk/id/eprint/119144"
+   }
+  },
+  "boll": {
+   "reason": "Bollinger breakouts made 1.0% a year with a negative Sharpe (-0.06) and lost money in 2008-17 (DSR 0%).",
+   "evidence": {
+    "text": "Even in-sample, low transaction costs fully erase the apparent performance of technical trading rules.",
+    "source": "Bajgrowicz & Scaillet (2012)",
+    "url": "https://ideas.repec.org:443/a/eee/jfinec/v106y2012i3p473-491.html"
+   }
+  },
+  "ichimoku": {
+   "reason": "The Ichimoku cloud made 5.9% a year (Sharpe 0.48, DSR 31%), well below simply holding.",
+   "evidence": null
+  },
+  "stoch": {
+   "reason": "Stochastic oversold crosses made 4.9% a year (Sharpe 0.36, DSR 15%).",
+   "evidence": {
+    "text": "Of 95 modern studies of technical analysis, 56 found positive results, but most suffer from data snooping and poor cost estimates.",
+    "source": "Park & Irwin (2007)",
+    "url": "https://ideas.repec.org/a/bla/jecsur/v21y2007i4p786-826.html"
+   }
+  },
+  "rsi30": {
+   "reason": "Buying when RSI(14) dropped below 30 made 3.9% a year (Sharpe 0.26, DSR 7%). Oversold readings on this setting often came in real sell-offs.",
+   "evidence": {
+    "text": "Even in-sample, low transaction costs fully erase the apparent performance of technical trading rules.",
+    "source": "Bajgrowicz & Scaillet (2012)",
+    "url": "https://ideas.repec.org:443/a/eee/jfinec/v106y2012i3p473-491.html"
+   }
+  },
+  "patterns": {
+   "reason": "Trading all eight chart-pattern breakouts made 7.6% a year (Sharpe 0.57, DSR 45%), no better than holding, with results swinging from a Sharpe of 0.39 in 2008-17 to 0.83 in 2017-26.",
+   "evidence": null
+  },
+  "rsi2": {
+   "reason": "Connors RSI(2) made only 3.9% a year (Sharpe 0.37, DSR 17%) because it is in the market so rarely.",
+   "evidence": {
+    "text": "An independent RSI(2) test on the S&P 500, Oct 2016-Oct 2026, made 1.7% a year against 13.5% for buy and hold.",
+    "source": "Backtrex",
+    "url": "https://backtrex.com/en/backtests/connors-rsi-2-sp-500"
+   }
+  },
+  "ibs": {
+   "reason": "Internal bar strength made 8.2% a year but with a Sharpe of 0.51 and a 26% worst fall (DSR 35%), worse than buy and hold on risk-adjusted terms despite trading constantly.",
+   "evidence": {
+    "text": "Even in-sample, low transaction costs fully erase the apparent performance of technical trading rules.",
+    "source": "Bajgrowicz & Scaillet (2012)",
+    "url": "https://ideas.repec.org:443/a/eee/jfinec/v106y2012i3p473-491.html"
+   }
+  },
+  "down3": {
+   "reason": "Buying after three down days made 2.2% a year (Sharpe 0.17, DSR 3%), and only 2.1% (Sharpe 0.07) in 2017-26.",
+   "evidence": {
+    "text": "Connors himself warns that 'oversold can and often does become even more oversold'.",
+    "source": "Connors Research",
+    "url": "https://tradingmarkets.com/?p=1593757"
+   }
+  },
+  "tom": {
+   "reason": "Turn of the month made 1.4% a year with a Sharpe of 0.03 (DSR 1%). Being in the market for only a few days a month left almost nothing.",
+   "evidence": null
+  },
+  "sellmay": {
+   "reason": "Sell in May made 7.3% a year (Sharpe 0.45, DSR 26%) with a 34% worst fall, and dropped to 5.8% a year (Sharpe 0.33) in 2017-26. Summer months were not reliably bad in this period.",
+   "evidence": {
+    "text": "In 37 markets, 1970-1998, November-April returns beat May-October in 36, but critics found the US effect disappeared once October 1987 and August 1998 were excluded.",
+    "source": "CFA Institute Enterprising Investor (2016)",
+    "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2016/dumb-alpha-sell-in-may-and-go-away"
+   }
+  },
+  "new_calmdip": {
+   "reason": "Our calm-market dip rule had a tiny 8% worst fall but made only 4.2% a year (Sharpe 0.47, DSR 29%), collapsing from 5.3% in 2008-17 to 3.1% (Sharpe 0.24) in 2017-26.",
+   "evidence": {
+    "text": "Short-term dip buying on the S&P 500 had losing years in 2018-2020 and made 1.7% a year over 2016-2026.",
+    "source": "Backtrex",
+    "url": "https://backtrex.com/en/backtests/connors-rsi-2-sp-500"
+   }
+  },
+  "new_levtrend": {
+   "reason": "Leveraged trend made 11.5% a year, about level with the S&P 500, but with a 38% worst fall and a Sharpe of 0.60 (DSR 51%). Volatility-targeted leverage (new_voltlev) got a similar return with a smaller fall.",
+   "evidence": {
+    "text": "2x leverage above the 200-day average raised the Sharpe ratio to 0.51 from 0.30 over 1928-2015, but assumed only 1% a year leverage cost and ignored switching costs.",
+    "source": "Gayed & Bilello (2016), CXO Advisory",
+    "url": "https://www.cxoadvisory.com/volatility-effects/leveraging-the-u-s-stock-market-based-on-sma-rules/"
+   }
+  },
+  "new_trenddip": {
+   "reason": "Trend core plus dip leverage made 9.1% a year with a Sharpe of 0.58 and a 32% worst fall (DSR 47%). Borrowing to buy dips added risk without improving on the unlevered versions.",
+   "evidence": null
+  },
+  "overnight": {
+   "reason": "Holding only overnight lost 2.4% a year with a 52% worst fall (DSR 0%), even with a very low assumed cost of 0.02% per trade. Trading twice a day lets costs swallow the small overnight edge.",
+   "evidence": {
+    "text": "The overnight-minus-daytime return gap in stock index ETFs weakened over the 5-10 years to May 2022.",
+    "source": "CXO Advisory",
+    "url": "https://www.cxoadvisory.com/calendar-effects/buy-at-the-close-and-sell-at-the-open"
+   }
+  }
+ }
+}

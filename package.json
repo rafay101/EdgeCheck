@@ -2,7 +2,21 @@
   "name": "edgecheck",
   "private": true,
   "version": "0.1.0",
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "backtest": "cd backtest && python3 fetch.py && python3 run.py && cp results.json ../data/results.json" },
-  "dependencies": { "next": "latest", "react": "latest", "react-dom": "latest" },
-  "devDependencies": { "typescript": "latest", "@types/react": "latest", "@types/node": "latest" }
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "backtest": "cd backtest && python3 fetch.py && python3 run.py && python3 analysis.py && cp results.json ../data/results.json && cp analysis.json ../data/analysis.json"
+  },
+  "dependencies": {
+    "marked": "^18.4.1",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "typescript": "latest"
+  }
 }
