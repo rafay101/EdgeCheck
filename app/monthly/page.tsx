@@ -4,7 +4,7 @@ import Signup from "@/components/Signup";
 
 export const metadata = {
   title: "Hyped vs what actually worked, month by month | EdgeCheck",
-  description: "Every month: how the trading strategies people hype online did against the ones that passed our honest backtest, and against simply holding the S&P 500.",
+  description: "Every month: how the trading strategies people hype online did against the ones that passed our backtest, and against simply holding the S&P 500.",
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

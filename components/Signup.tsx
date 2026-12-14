@@ -24,8 +24,8 @@ export default function Signup({ compact = false, market }: { compact?: boolean;
     <div className={`signup ${compact ? "compact" : ""}`}>
       <div>
         <div className="kicker">The EdgeCheck email</div>
-        <h3>{name ? `The ${name} weekly` : "One honest strategy test a month"}</h3>
-        <p className="small muted">{name ? `A short weekly note on ${name}: how the market moved, the headlines that mattered and which strategies traded. Plus our monthly strategy test.` : "Each month we backtest a strategy people are hyping online and send you the verdict. Add a market below for a weekly note on it too. No tips, no spam."}</p>
+        <h3>{name ? `The ${name} weekly` : "One strategy tested each month"}</h3>
+        <p className="small muted">{name ? `A short weekly note on ${name}: how the market moved, the headlines that mattered and which strategies traded. Plus our monthly strategy test.` : "Each month we backtest a strategy people are hyping online and send you the verdict. Pick a market below to get a weekly note on it as well. We send nothing else."}</p>
       </div>
       {state === "done" ? (
         <p className="ok-msg"><b>You&apos;re on the list.</b> {markets.length ? "Your first weekly note arrives on Monday." : "The next test lands at the start of the month."}</p>

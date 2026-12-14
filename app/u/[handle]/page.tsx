@@ -31,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ handle: strin
         <h1 style={{ margin: "8px 0 0" }}>{u.name}</h1>
         <p className="muted" style={{ marginTop: 2 }}>@{u.handle} · joined {u.created.slice(0, 7)}</p>
         {u.bio && <p>{u.bio}</p>}
-        {me?.id === u.id && <p><Link className="chipbtn" href="/settings/">Edit profile</Link> <Link className="chipbtn" href="/test/">Publish a strategy</Link></p>}
+        {me?.id === u.id && <p><Link className="chipbtn" href="/settings/">Edit profile</Link> <Link className="chipbtn" href="/backtest/">Publish a strategy</Link></p>}
       </div>
       <div className="grid4" style={{ marginTop: 12 }}>
         <div className="tile"><div className="k">Strategies published</div><div className="v">{mine.length}</div></div>

@@ -31,7 +31,8 @@ Menu.setApplicationMenu(Menu.buildFromTemplate([
   { role: "editMenu" },
   { label: "Go", submenu: [
     { label: "Home", accelerator: "Cmd+1", click: go("/") },
-    { label: "Test a rule", accelerator: "Cmd+2", click: go("/test/") },
+    { label: "Backtest", accelerator: "Cmd+2", click: go("/backtest/") },
+    { label: "Paper trade", accelerator: "Cmd+6", click: go("/trade/") },
     { label: "Markets", accelerator: "Cmd+3", click: go("/markets/") },
     { label: "Community", accelerator: "Cmd+4", click: go("/community/") },
     { label: "Scoreboard", accelerator: "Cmd+5", click: go("/monthly/") },

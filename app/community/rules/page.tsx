@@ -4,7 +4,7 @@ export default function Page() {
     <div className="wrap narrow phead prose">
       <div className="kicker">Community</div>
       <h1>Community rules</h1>
-      <p className="lead">EdgeCheck is for testing ideas honestly. These rules keep it useful and safe.</p>
+      <p className="lead">These rules keep EdgeCheck useful and safe for everyone testing ideas here.</p>
       <h2>What you can post</h2>
       <ul>
         <li>Rules built in our tester, with a name and a short explanation of why you think they work.</li>

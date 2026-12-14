@@ -9,3 +9,6 @@ export async function GET(req: Request) {
   else await remove(`signups/${id}.json`);
   return new Response("<p style='font-family:system-ui'>You have been unsubscribed. <a href='/'>Back to EdgeCheck</a></p>", { headers: { "content-type": "text/html" } });
 }
+
+/** One-click unsubscribe from mail apps (RFC 8058). */
+export const POST = GET;

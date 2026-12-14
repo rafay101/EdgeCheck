@@ -144,5 +144,16 @@ export function backtest(rule: Rule, src?: Prices) {
   const annual: [number, number, number][] = []; let ys = 0;
   for (let i = 1; i <= out.length; i++) if (i === out.length || out[i].d.slice(0, 4) !== out[i - 1].d.slice(0, 4)) { annual.push([+out[i - 1].d.slice(0, 4), out[i - 1].eq / out[ys].eq - 1, out[i - 1].bh / out[ys].bh - 1]); ys = i - 1; }
   const band = weekly.map((w) => pos[dates.indexOf(w[0])] ?? 0);
-  return { stats: st, weekly, crises, annual, trades, exposure: inDays / (out.length - 1), band, start: out[0].d, end: out[out.length - 1].d };
+  // individual trades (entry at a signal close, exit at the close the position is dropped)
+  const list: { in: string; out: string | null; ret: number; days: number }[] = []; let open: { j: number } | null = null;
+  for (let j = 0; j < out.length; j++) {
+    const i = s0 + j, now = pos[i], before = j === 0 ? 0 : pos[i - 1];
+    if (now && !before) open = { j };
+    if (!now && before && open) { list.push({ in: out[open.j].d, out: out[j].d, ret: out[j].eq / out[open.j].eq - 1, days: j - open.j }); open = null; }
+  }
+  if (open) list.push({ in: out[open.j].d, out: null, ret: out[out.length - 1].eq / out[open.j].eq - 1, days: out.length - 1 - open.j });
+  const done = list.filter((t) => t.out), w = done.filter((t) => t.ret > 0), l = done.filter((t) => t.ret <= 0);
+  const avg = (a: number[]) => (a.length ? a.reduce((p, q) => p + q, 0) / a.length : 0);
+  const tradeStats = { n: done.length, winRate: done.length ? w.length / done.length : 0, avgWin: avg(w.map((t) => t.ret)), avgLoss: avg(l.map((t) => t.ret)), best: Math.max(0, ...done.map((t) => t.ret)), worst: Math.min(0, ...done.map((t) => t.ret)), avgDays: avg(done.map((t) => t.days)), profitFactor: l.length && avg(l.map((t) => t.ret)) ? -(w.reduce((p, t) => p + t.ret, 0) / l.reduce((p, t) => p + t.ret, 0)) : null };
+  return { stats: st, weekly, crises, annual, trades, exposure: inDays / (out.length - 1), band, start: out[0].d, end: out[out.length - 1].d, tradeStats, tradeList: list.slice(-40).reverse() };
 }

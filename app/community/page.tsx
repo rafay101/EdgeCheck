@@ -26,7 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         <div className="kicker">Community</div>
         <h1>Strategies on trial</h1>
         <p className="lead">Anyone can publish a rule. From that moment we paper-trade it every day on real prices. The leaderboard ranks strategies only on what they did <b>after</b> they were posted, so a beautiful backtest earns nothing on its own.</p>
-        <p><Link className="runbtn" href="/test/">Build and publish a strategy</Link> <Link href="/community/rules/" className="small" style={{ marginLeft: 12 }}>Community rules</Link></p>
+        <p><Link className="runbtn" href="/backtest/">Build and publish a strategy</Link> <Link href="/community/rules/" className="small" style={{ marginLeft: 12 }}>Community rules</Link></p>
       </div>
       <div className="filters">
         <Link className={`chipbtn ${!m ? "on" : ""}`} href={q("m", "")}>All markets</Link>
@@ -53,7 +53,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
 
       <section style={{ marginTop: 28 }}>
         <h2 style={{ fontSize: 20 }}>New on trial</h2>
-        {fresh.length === 0 ? <p className="muted small">Nothing new yet. <Link href="/test/">Be the first to publish one.</Link></p> : (
+        {fresh.length === 0 ? <p className="muted small">Nothing new yet. <Link href="/backtest/">Be the first to publish one.</Link></p> : (
           <div className="grid3">{fresh.map(({ s, p }) => (
             <Link key={s.id} href={`/c/${s.id}/`} className="card ccard">
               <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span className="tiny muted">{assetInfo(s.rule.asset)?.short} · @{s.handle}</span><HonestyBadge h={s.honesty} /></div>

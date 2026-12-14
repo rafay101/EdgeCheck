@@ -13,7 +13,7 @@ export async function sendMail(to: string, subject: string, html: string, unsub?
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({ from: process.env.MAIL_FROM, to, subject, html: `<div style="font-family:system-ui,sans-serif;max-width:560px;line-height:1.5">${html}${foot}</div>`, headers: unsub ? { "List-Unsubscribe": `<${unsub}>` } : undefined }),
+    body: JSON.stringify({ from: process.env.MAIL_FROM, to, subject, html: `<div style="font-family:system-ui,sans-serif;max-width:560px;line-height:1.5">${html}${foot}</div>`, headers: unsub ? { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined }),
   });
   return r.ok;
 }

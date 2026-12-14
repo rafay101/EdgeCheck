@@ -44,7 +44,7 @@ export function honesty(rule: Rule, b: BtSummary): Honesty {
   const conds = [...rule.entry, ...rule.exit];
   const odd = conds.flatMap(params).filter((n) => !roundish(Math.round(Math.abs(n))));
   const checks = [
-    { ok: b.h1 > 0.4 && b.h2 > 0.4, w: 30, text: b.h1 > 0.4 && b.h2 > 0.4 ? "Worked in both halves of the history, not just one lucky stretch" : "Only worked in one half of the history (Sharpe below 0.4 in the other)" },
+    { ok: b.h1 > 0.4 && b.h2 > 0.4, w: 30, text: b.h1 > 0.4 && b.h2 > 0.4 ? "Worked in both halves of the history" : "Only worked in one half of the history (Sharpe below 0.4 in the other)" },
     { ok: b.sharpe >= b.bsharpe + 0.07, w: 25, text: b.sharpe >= b.bsharpe + 0.07 ? "Better return for the risk than simply holding" : "No better return for the risk than simply holding" },
     { ok: b.maxdd >= b.bmaxdd * (2 / 3), w: 15, text: b.maxdd >= b.bmaxdd * (2 / 3) ? "Worst fall at least a third smaller than holding" : "Worst fall about as bad as holding, or worse" },
     { ok: b.trades >= 20, w: 15, text: b.trades >= 20 ? `${b.trades} trades: enough to judge` : `Only ${b.trades} trades: too few to tell skill from luck` },

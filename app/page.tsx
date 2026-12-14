@@ -2,6 +2,8 @@ import Link from "next/link";
 import Spark from "@/components/Spark";
 import { RiskMap } from "@/components/charts";
 import Signup from "@/components/Signup";
+import LiveStrip from "@/components/LiveStrip";
+import { ASSET_LIST } from "@/lib/markets";
 import { GROUPS, all, kept, spy, dropped, viral, byId, explainers, analysis, failReason, meta, pct, num } from "@/lib/data";
 
 export default function Home() {
@@ -12,22 +14,43 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="wrap">
-          <div className="kicker">Backtested honestly, {meta.start.slice(0, 4)} to {meta.end.slice(0, 4)}</div>
-          <h1>Which trading strategies are actually worth your time?</h1>
-          <p className="lead">
-            We tested {tested} strategies, from YouTube favourites and academic papers to ideas of our own, on 18 years of data with trading costs and an unseen
-            second half. Most failed. These are the {kept.length} that earned a place, each explained in full: the rules, the research behind it, how it held up in
-            every crash since 2008, and how you would actually run it from the UK.
-          </p>
-          <div className="hero-stats">
-            <div className="hstat"><div className="v">{kept.length}<small> of {tested}</small></div><div className="k">strategies kept. The other {dropped.length} are on the <Link href="/dropped/">what failed</Link> page.</div></div>
-            <div className="hstat"><div className="v">{pct(spy.stats.cagr)}<small> / yr</small></div><div className="k">S&amp;P 500 buy and hold, with a worst fall of {pct(spy.stats.maxdd, 0)}. The bar to beat.</div></div>
-            <div className="hstat"><div className="v">{pct(bestDd.stats.maxdd, 0)}</div><div className="k">worst fall for {bestDd.name.toLowerCase()}, which still made {pct(bestDd.stats.cagr)} a year.</div></div>
-            <div className="hstat"><div className="v">0<small> of {kept.length}</small></div><div className="k">kept strategies beat the S&amp;P 500&apos;s return in the 2017–2026 half. Be wary of anyone who says theirs does.</div></div>
+        <div className="wrap hero-grid">
+          <div>
+            <div className="kicker">Backtester, paper broker and strategy research</div>
+            <h1 className="big">Test a trading idea before you put money on it</h1>
+            <p className="lead">
+              Run any rule over {Number(meta.end.slice(0, 4)) - Number(meta.start.slice(0, 4))} years of prices with costs included, then trade it with
+              $100,000 of paper money on live prices. We have already tested {tested} popular strategies. {kept.length} passed.
+            </p>
+            <div className="ctas">
+              <Link href="/backtest/" className="cta primary">Backtest a rule</Link>
+              <Link href="/trade/" className="cta ghost">Open a paper account</Link>
+            </div>
+          </div>
+          <div>
+            <LiveStrip />
+            <div className="livenote">Prices delayed up to 15 minutes. Click one to trade it on paper.</div>
           </div>
         </div>
       </section>
+
+      <div className="wrap">
+        <div className="tools3">
+          <Link href="/backtest/" className="card tool"><div className="num">1 · Backtest</div><h3>See how a rule did since 2008</h3><p>Moving averages, RSI, dips and momentum on {ASSET_LIST.length} markets. You get both halves of the test, every crash and a trade-by-trade list.</p><span className="go">Open the backtester</span></Link>
+          <Link href="/trade/" className="card tool"><div className="num">2 · Paper trade</div><h3>Trade it live with fake money</h3><p>Market, limit and stop orders, shorts and margin on stocks, gold, silver, Bitcoin and forex. Your account tracks P&amp;L every day.</p><span className="go">Start trading</span></Link>
+          <Link href="/strategies/" className="card tool"><div className="num">3 · Compare</div><h3>Check it against what we found</h3><p>{tested} strategies from YouTube, Reddit and research papers, each with its rules, its record in every crash and why it passed or failed.</p><span className="go">Browse strategies</span></Link>
+        </div>
+
+        <section>
+          <h2>What {tested} backtests told us</h2>
+          <div className="findings">
+            <div className="card flat"><div className="hstat-v">{kept.length}<small> of {tested}</small></div><p className="small muted">strategies passed. The other {dropped.length} are on the <Link href="/dropped/">what failed</Link> page.</p></div>
+            <div className="card flat"><div className="hstat-v">{pct(spy.stats.cagr)}<small> a year</small></div><p className="small muted">from holding the S&amp;P 500, with a worst fall of {pct(spy.stats.maxdd, 0)}. That is the bar to beat.</p></div>
+            <div className="card flat"><div className="hstat-v">{pct(bestDd.stats.maxdd, 0)}</div><p className="small muted">worst fall for {bestDd.name.toLowerCase()}, which still made {pct(bestDd.stats.cagr)} a year.</p></div>
+            <div className="card flat"><div className="hstat-v">0<small> of {kept.length}</small></div><p className="small muted">beat the S&amp;P 500&apos;s return from 2017 to 2026. Be wary of anyone who says theirs does.</p></div>
+          </div>
+        </section>
+      </div>
 
       <div className="wrap">
         <section>
@@ -68,9 +91,9 @@ export default function Home() {
         </section>
 
         <section>
-          <div className="group-head"><h2>Put your own idea on trial</h2><Link href="/community/">Community leaderboard →</Link></div>
+          <div className="group-head"><h2>Share what you find</h2><Link href="/community/">Community leaderboard →</Link></div>
           <div className="grid3">
-            <Link href="/test/" className="card ccard"><div className="kicker">Build</div><h3>Test any rule in seconds</h3><p className="small muted">Moving averages, RSI, dips and momentum on US and UK stocks, Bitcoin, gold and forex.</p></Link>
+            <Link href="/markets/" className="card ccard"><div className="kicker">Follow</div><h3>A page for every market</h3><p className="small muted">Prices, headlines and how the classic rules have done on US and UK stocks, Bitcoin, gold, silver and forex.</p></Link>
             <Link href="/community/" className="card ccard"><div className="kicker">Publish</div><h3>We paper-trade it from day one</h3><p className="small muted">The leaderboard ranks strategies only on what they do after they are posted, with an honesty score for every backtest.</p></Link>
             <Link href="/monthly/" className="card ccard"><div className="kicker">Compare</div><h3>Hyped vs what worked</h3><p className="small muted">Each month, the strategies people push online against the ones that passed our test.</p></Link>
           </div>
@@ -121,7 +144,7 @@ export default function Home() {
           <div className="grid4">
             <div className="card flat"><h3>Return is hard to beat, crashes are not</h3><p className="muted">Every kept strategy earns its place by shrinking the worst fall, not by beating the market. A rule that loses 20% instead of 51% is one you are far more likely to stick with.</p></div>
             <div className="card flat"><h3>The 2008 head start fades</h3><p className="muted">Most rules looked brilliant in 2008–2017 because they dodged the financial crisis. In 2017–2026, with fast V-shaped crashes, they all trailed simply holding.</p></div>
-            <div className="card flat"><h3>Averages beat favourites</h3><p className="muted">The ensemble versions, which average many settings, did a little worse than the best single setting but are a more honest guide to what you would get. Picking the best setting after the fact is how backtests lie.</p></div>
+            <div className="card flat"><h3>Averages beat favourites</h3><p className="muted">The ensemble versions, which average many settings, did a little worse than the best single setting, but they are closer to what you would really get. Picking the best setting after the fact makes any backtest look better than it is.</p></div>
             <div className="card flat"><h3>Popular indicators mostly fail</h3><p className="muted">RSI, MACD, Bollinger bands, stochastics, chart patterns and calendar tricks lost to holding, often to cash. <Link href="/dropped/">See what failed and why</Link>.</p></div>
           </div>
         </section>

@@ -8,7 +8,9 @@ type Op = "<" | ">";
 type Cond = { k: "rsi" | "price_ma" | "ma_cross" | "from_high" | "ret" | "nday"; n?: number; v?: number; op?: Op; ma?: "sma" | "ema"; fast?: number; slow?: number; which?: "low" | "high" };
 type Rule = { asset: string; mode: "while" | "enter_exit"; entry: Cond[]; exit: Cond[]; hold: number; cost: number };
 type St = { cagr: number; sharpe: number; maxdd: number; vol: number };
-type Res = { stats: { full: St; bench: St; h1: St; bh1: St; h2: St; bh2: St }; weekly: [string, number, number, number, number][]; crises: [string, string, string, number, number][]; annual: [number, number, number][]; trades: number; exposure: number; band: number[]; start: string; end: string };
+type Res = { stats: { full: St; bench: St; h1: St; bh1: St; h2: St; bh2: St }; weekly: [string, number, number, number, number][]; crises: [string, string, string, number, number][]; annual: [number, number, number][]; trades: number; exposure: number; band: number[]; start: string; end: string;
+  tradeStats: { n: number; winRate: number; avgWin: number; avgLoss: number; best: number; worst: number; avgDays: number; profitFactor: number | null };
+  tradeList: { in: string; out: string | null; ret: number; days: number }[] };
 
 const ASSETS: [string, string][] = ASSET_LIST.map((a) => [a.sym, a.name]);
 const KINDS: [Cond["k"], string][] = [["price_ma", "Price vs its moving average"], ["ma_cross", "Moving average vs another"], ["rsi", "RSI"], ["from_high", "Distance below its high"], ["ret", "Return over N days"], ["nday", "New N-day low or high"]];
@@ -152,8 +154,20 @@ export default function RuleTester() {
               <thead><tr><th>Crash</th><th className="n">Your rule</th><th className="n">Holding</th></tr></thead>
               <tbody>{res.crises.map(([n, , , a, b]) => <tr key={n}><td>{n}</td><td className={`n ${a < 0 ? "neg" : "pos"}`}>{pct(a)}</td><td className="n muted">{pct(b)}</td></tr>)}</tbody></table></div>
           </div>
+          <div className="card" style={{ marginTop: 18 }}>
+            <h3 style={{ marginTop: 0 }}>Trades</h3>
+            <div className="grid4" style={{ marginBottom: 14 }}>
+              <div className="tile"><div className="k">Winning trades</div><div className="v">{pct(res.tradeStats.winRate, 0)}</div><div className="s">of {res.tradeStats.n} closed trades</div></div>
+              <div className="tile"><div className="k">Average win / loss</div><div className="v" style={{ fontSize: 22 }}><span className="pos">{pct(res.tradeStats.avgWin)}</span> / <span className="neg">{pct(res.tradeStats.avgLoss)}</span></div><div className="s">Profit factor {res.tradeStats.profitFactor == null ? "–" : res.tradeStats.profitFactor.toFixed(2)}</div></div>
+              <div className="tile"><div className="k">Best / worst trade</div><div className="v" style={{ fontSize: 22 }}><span className="pos">{pct(res.tradeStats.best)}</span> / <span className="neg">{pct(res.tradeStats.worst)}</span></div></div>
+              <div className="tile"><div className="k">Average holding time</div><div className="v">{Math.round(res.tradeStats.avgDays)}</div><div className="s">trading days</div></div>
+            </div>
+            {res.tradeList.length > 0 && <details><summary className="small">Show the last {res.tradeList.length} trades</summary><div className="scroll"><table><thead><tr><th>Bought</th><th>Sold</th><th className="n">Days</th><th className="n">Return</th></tr></thead>
+              <tbody>{res.tradeList.map((t) => <tr key={t.in}><td>{t.in}</td><td>{t.out ?? <span className="badge ok">Still open</span>}</td><td className="n">{t.days}</td><td className={`n ${t.ret >= 0 ? "pos" : "neg"}`}>{pct(t.ret)}</td></tr>)}</tbody></table></div></details>}
+          </div>
           <div className="card" style={{ marginTop: 18 }}><AnnualBars rows={res.annual} aLabel="Your rule" bLabel={`Holding ${rule.asset}`} /></div>
           <Publish rule={rule} clonedFrom={from} kept={!!kept} />
+          <p className="small" style={{ marginTop: 12 }}>Want to trade it by hand on live prices? <a href={`/trade/?s=${encodeURIComponent(rule.asset)}`}>Open {rule.asset} in paper trading</a>.</p>
           <p className="tiny muted" style={{ marginTop: 12 }}>{res.start} to {res.end}. Signals act at the close; money not invested earns short-term Treasuries. Prices include dividends where the fund pays them; Bitcoin and currencies are priced in dollars, the FTSE fund in pence. Past results don&apos;t predict future ones and this is not advice.</p>
         </section>
       )}

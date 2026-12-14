@@ -5,7 +5,7 @@ import { readJSON, writeJSON } from "@/lib/store";
 
 export type User = {
   id: string; handle: string; name: string; bio: string; email?: string; created: string;
-  salt: string; hash: string; follows: string[]; banned?: boolean; postsToday?: { d: string; n: number };
+  salt: string; hash: string; follows: string[]; banned?: boolean; postsToday?: { d: string; n: number }; acceptedTermsAt?: string;
 };
 export type PublicUser = Pick<User, "id" | "handle" | "name" | "bio" | "created">;
 export const pub = (u: User): PublicUser => ({ id: u.id, handle: u.handle, name: u.name, bio: u.bio, created: u.created });

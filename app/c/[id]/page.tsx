@@ -28,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const a = assetInfo(s.rule.asset)!;
   const p = (await paperFor([s]))[s.id];
   const bt = backtest(s.rule);
-  const clone = `/test/?r=${Buffer.from(JSON.stringify(toForm(s.rule))).toString("base64").replace(/=+$/, "")}&from=${s.id}`;
+  const clone = `/backtest/?r=${Buffer.from(JSON.stringify(toForm(s.rule))).toString("base64").replace(/=+$/, "")}&from=${s.id}`;
   const parent = s.clonedFrom ? (await getStrategy(s.clonedFrom)) ?? null : null;
   const builtin = s.clonedFrom ? byId(s.clonedFrom) : undefined;
   return (

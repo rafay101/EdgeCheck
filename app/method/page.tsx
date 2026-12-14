@@ -9,7 +9,7 @@ export default function Method() {
       <div className="phead">
         <div className="kicker">Method</div>
         <h1>How we test, and why we dropped most strategies</h1>
-        <p className="lead">Most strategy sites quote a win rate from one cherry-picked period. These are the rules every strategy here was held to, including our own ideas.</p>
+        <p className="lead">Every strategy on this site, including our own ideas, was held to the rules below.</p>
       </div>
       <h2>The setup</h2>
       <ul>

@@ -72,12 +72,12 @@ export default async function Page({ params }: { params: Promise<{ m: string }> 
         <div>
           <div className="card">
             <h2 style={{ marginTop: 0, fontSize: 20 }}>Test a strategy on {mk.name.toLowerCase()}</h2>
-            <ul className="ideas">{IDEAS(mk.lead).map(([n, r]) => <li key={n}><a href={`/test/?r=${enc(r)}`}>{n} →</a></li>)}</ul>
+            <ul className="ideas">{IDEAS(mk.lead).map(([n, r]) => <li key={n}><a href={`/backtest/?r=${enc(r)}`}>{n} →</a></li>)}</ul>
             {mk.key === "us" && <><h3>Strategies that passed our tests</h3><ul className="ideas">{kept.slice(0, 6).map((s) => <li key={s.id}><Link href={`/s/${s.id}/`}>{s.name}</Link> <span className="tiny muted">{pct(s.stats.cagr)}/yr, worst fall {pct(s.stats.maxdd, 0)}</span></li>)}</ul></>}
           </div>
           <div className="card" style={{ marginTop: 16 }}>
             <h2 style={{ marginTop: 0, fontSize: 20 }}>Community strategies</h2>
-            {mine.length === 0 ? <p className="small muted">None yet for this market. <Link href="/test/">Publish the first one.</Link></p> :
+            {mine.length === 0 ? <p className="small muted">None yet for this market. <Link href="/backtest/">Publish the first one.</Link></p> :
               <ul className="ideas">{mine.map((s) => <li key={s.id}><Link href={`/c/${s.id}/`}>{s.title}</Link> <HonestyBadge h={s.honesty} /></li>)}</ul>}
           </div>
         </div>

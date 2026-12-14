@@ -93,7 +93,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {cls.map((c) => <tr key={c.key}><td><b>{c.name}</b><div className="tiny muted">{c.why}</div></td>
               {c.res ? <><td className="n">{pct(c.res.cagr)}</td><td className="n">{num(c.res.sharpe)}</td><td className="n">{pct(c.res.maxdd, 0)}</td><td className="n">{c.res.trades}</td>
                 <td>{c.res.pass ? <span className="badge good">Passes</span> : c.res.beatBoth ? <span className="badge warn">Smoother, not enough</span> : <span className="badge bad">Fails</span>}</td></> : <td colSpan={5} className="muted">Not enough history</td>}
-              <td><a className="chipbtn" href={`/test/?r=${enc({ ...c.form, cost: 0.1 })}`}>Tweak</a></td></tr>)}
+              <td><a className="chipbtn" href={`/backtest/?r=${enc({ ...c.form, cost: 0.1 })}`}>Tweak</a></td></tr>)}
           </tbody></table></div>
         <p className="tiny muted">Tested from {cls[0].res?.start ?? st.first} to {st.date}. Seven rules tried on one market: expect one to look good by luck now and then.</p>
       </section>

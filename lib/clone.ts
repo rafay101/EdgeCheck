@@ -14,7 +14,7 @@ export const CLONABLE: Record<string, object> = {
   low10: EX("SPY", [{ k: "nday", n: 10, which: "low" }, sma(200)], [], 10),
   v_dip10: EX("SPY", [{ k: "from_high", n: 252, op: ">", v: 10 }], [{ k: "from_high", n: 252, op: "<", v: 0.01 }]),
 };
-export const cloneHref = (id: string) => (CLONABLE[id] ? `/test/?r=${Buffer.from(JSON.stringify(CLONABLE[id])).toString("base64").replace(/=+$/, "")}&from=${id}` : null);
+export const cloneHref = (id: string) => (CLONABLE[id] ? `/backtest/?r=${Buffer.from(JSON.stringify(CLONABLE[id])).toString("base64").replace(/=+$/, "")}&from=${id}` : null);
 
 import { backtest, type Rule } from "@/lib/bt";
 import { ASSET_LIST } from "@/lib/markets";
@@ -26,6 +26,6 @@ export function acrossMarkets(id: string) {
     const s = r.stats;
     return { a, cagr: s.full.cagr, bcagr: s.bench.cagr, sharpe: s.full.sharpe, bsharpe: s.bench.sharpe, maxdd: s.full.maxdd, bmaxdd: s.bench.maxdd,
       pass: s.full.sharpe >= s.bench.sharpe + 0.07 && s.full.maxdd >= s.bench.maxdd * (2 / 3) && s.h1.sharpe > 0.4 && s.h2.sharpe > 0.4,
-      href: `/test/?r=${Buffer.from(JSON.stringify({ ...f, asset: a.sym })).toString("base64").replace(/=+$/, "")}&from=${id}` };
+      href: `/backtest/?r=${Buffer.from(JSON.stringify({ ...f, asset: a.sym })).toString("base64").replace(/=+$/, "")}&from=${id}` };
   }).filter(Boolean) as { a: (typeof ASSET_LIST)[number]; cagr: number; bcagr: number; sharpe: number; bsharpe: number; maxdd: number; bmaxdd: number; pass: boolean; href: string }[];
 }
